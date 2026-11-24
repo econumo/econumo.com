@@ -56,7 +56,7 @@ better served waiting rather than switching twice.
 |---|---|---|---|
 | **Status** | ✅ Active | ❌ **Archived Jul 2025** | ✅ Active |
 | **Licence** | MIT | AGPL-3.0 | AGPL-3.0 |
-| **Price** | Free self-hosted; $24.99 one-time cloud | — | Free, self-hosted |
+| **Price** | Free self-hosted; $29.99 one-time cloud | — | Free, self-hosted |
 | **GitHub stars** | 79 | 54,351 (frozen) | 9,065 |
 | **Last release** | v1.1.1 (19 Jul 2026) | v0.6.0 (24 Jul 2025) | v0.7.2 (1 Jul 2026) |
 | **Total releases** | 24 | 28 | 20 |
@@ -71,8 +71,8 @@ better served waiting rather than switching twice.
 | **AI assistant** | ❌ | ✅ | ✅ Optional |
 
 *Figures observed 19 July 2026 from the GitHub API and each project's
-documentation. Maybe's figures are frozen at archive time. Econumo's Cloud price ($24.99)
-re-checked 22 November 2026 against its billing portal.*
+documentation. Maybe's figures are frozen at archive time. Econumo's Cloud price ($29.99)
+re-checked 24 November 2026 against its billing portal.*
 
 ---
 
@@ -239,7 +239,7 @@ Maybe's Synth shutdown could not happen to it.
 trademarked its name, which is why the fork had to be renamed — that is what
 AGPL-plus-trademark looks like in practice.
 
-**A hosted option.** $24.99 one-time per user, or self-host free. Sure offers
+**A hosted option.** $29.99 one-time per user, or self-host free. Sure offers
 self-hosting only.
 
 ---
