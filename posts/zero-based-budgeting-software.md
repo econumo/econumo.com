@@ -27,20 +27,20 @@ Rollover is the feature that turns "zero-based" from a monthly reset into an act
 
 Most of these tools default to importing transactions from a linked bank account. That's convenient, but it also means the first time you see a purchase is often after it's already happened — which is a step removed from the "assign it, then spend it" discipline the method is built on. Manual entry (typing or quickly logging each transaction) keeps the assignment step in front of the spending step, at the cost of a few seconds per purchase. Neither approach is wrong; which one keeps *you* honest is worth being deliberate about rather than defaulting to whatever the app pushes you toward.
 
-### Pricing shape: subscription vs one-time vs self-host
+### Pricing shape: subscription vs self-host
 
-The tools below split into three pricing shapes, not just three price points: a recurring subscription you pay for as long as you use the app, a one-time payment that's yours indefinitely, and free self-hosting where you run the software yourself. That shape matters as much as the number — a subscription that's cheap this year is still a subscription five years from now.
+The tools below split into two pricing shapes, not just different price points: a recurring subscription you pay for as long as you use the app, and free self-hosting where you run the software yourself. Some offer both. That shape matters as much as the number — a subscription that's cheap this year is still a subscription five years from now, so compare what it costs over several years.
 
 ## The tools, compared
 
-Four tools, three pricing shapes. The method fit column matters more than it looks — "zero-based" and "envelope budgeting" are close enough in practice that the real differences show up in rollover behaviour, how spending gets logged, and what you're paying for over time rather than in the label each tool uses for itself.
+Four tools, two pricing shapes. The method fit column matters more than it looks — "zero-based" and "envelope budgeting" are close enough in practice that the real differences show up in rollover behaviour, how spending gets logged, and what you're paying for over time rather than in the label each tool uses for itself.
 
 | Tool | Method fit | Price shape | Platforms | Data |
 |---|---|---|---|---|
 | **YNAB** | Zero-based, the method's best-known name | Subscription — **$14.99/mo or $109/yr**, 34-day trial | Web, iOS, Android | Bank-linked by default |
 | **Actual Budget** | Zero-based, open-source alternative to YNAB's older model | **Free**, MIT-licensed; self-host or a partner host (~$1.50/mo) | Web, self-hosted server | Self-hosted; manual or bank sync |
 | **EveryDollar** | Zero-based, Dave Ramsey's own method | Free tier manual entry; **$59.99 for 3 months then $129.99/yr** for bank sync | Web, iOS, Android | Bank-linked on the paid tier |
-| **Econumo** | Envelope budgeting with rollover — the same rule under a different name | Free self-host, or **$29.99 one-time** Cloud (per user), 45-day trial | Web, installable app (PWA) | Manual entry, CSV import & REST API; self-host option |
+| **Econumo** | Envelope budgeting with rollover — the same rule under a different name | Free self-host, or Cloud at **$1.99/mo or $19.99/yr** per user, 45-day trial | Web, installable app (PWA) | Manual entry, CSV import & REST API; self-host option |
 
 **YNAB** popularised the modern take on zero-based budgeting and is the reason most people searching for this method know the term at all. Its category rollover and "Age of Money" tracking are genuinely built for the method — the cost is a subscription that keeps running for as long as you use it.
 
@@ -52,9 +52,9 @@ Four tools, three pricing shapes. The method fit column matters more than it loo
 
 ## Where Econumo fits (and where it doesn't)
 
-Econumo's budgets work exactly like the zero-based tools above: assign a limit per category, spend against it, and unspent balance carries into next month automatically. If you're comparing this list because you want the method without a recurring bill, that's the honest overlap — self-host for free, or pay once for the hosted Cloud edition, with no subscription on either path. If YNAB is the tool you're actually weighing it against, our [Econumo vs YNAB](https://econumo.com/docs/comparison/econumo-vs-ynab/) comparison goes deeper on the two side by side.
+Econumo's budgets work exactly like the zero-based tools above: assign a limit per category, spend against it, and unspent balance carries into next month automatically. If you're comparing this list because you want the method without a large recurring bill, that's the honest overlap — self-host for free with no subscription, or use the hosted Cloud edition at $19.99 per user per year. If YNAB is the tool you're actually weighing it against, our [Econumo vs YNAB](https://econumo.com/docs/comparison/econumo-vs-ynab/) comparison goes deeper on the two side by side.
 
-Where it doesn't fit: Econumo has no automatic bank sync by design — transactions go in manually or via CSV import and the REST API, which suits the method's "assign before you spend" discipline but is a real trade-off if you specifically want bank-fed zero-based budgeting. It's also a web app installable as a PWA, not a native App Store download. If either of those is a hard requirement, YNAB or EveryDollar's paid tier will fit better; if the one-time-payment, self-hostable shape matters more, Econumo (or Actual Budget, for a fully free option) is the better fit.
+Where it doesn't fit: Econumo has no automatic bank sync by design — transactions go in manually or via CSV import and the REST API, which suits the method's "assign before you spend" discipline but is a real trade-off if you specifically want bank-fed zero-based budgeting. It's also a web app installable as a PWA, not a native App Store download. If either of those is a hard requirement, YNAB or EveryDollar's paid tier will fit better; if a low price and the option to self-host matter more, Econumo (or Actual Budget, for a fully free option) is the better fit.
 
 There's also a household angle worth naming, since it's rarely the deciding factor in tool comparisons but often should be: zero-based budgeting done by two people needs each person to see the same categories without sharing one login. Econumo gives each household member their own account with access set per account and per budget, so a partner can log spending against the shared grocery envelope without seeing your personal account. That's not unique to zero-based budgeting, but it's the kind of thing that decides whether the method survives contact with a second person's spending habits.
 

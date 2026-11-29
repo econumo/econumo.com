@@ -46,9 +46,9 @@ Across every comparison, the same three differences keep appearing:
 2. **Family sharing is built in.** You connect by invitation and set an access
    level per account and per budget — no identity provider to run. See
    [Shared Access](/docs/user-guide/shared-access/).
-3. **Hosting is a one-time payment.** Self-hosting is free forever; the hosted
-   cloud is a single $29.99 payment per user rather than a subscription. See
-   [Editions](/docs/edition/).
+3. **Hosting is cheap or free.** Self-hosting is free forever, with no
+   subscription; the hosted cloud is $19.99 per user per year, or $1.99 a month,
+   after a 45-day free trial. See [Editions](/docs/edition/).
 
 And the recurring trade-off to be aware of:
 

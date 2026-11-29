@@ -36,7 +36,7 @@ Econumo's feature set is built for real-world family scenarios. Here’s how it 
 
 ### Pricing and Availability
 
-Econumo has two editions and no subscription. Self-host the open-source community edition for **free** on your own server, or use the managed Cloud for a **one-time payment of $29.99 per user**. You pay once; there is no recurring fee on either edition. The Cloud plan comes with a **45-day free trial**, so a household can try it together before committing.
+Econumo has two editions. Self-host the open-source community edition for **free** on your own server, with no subscription, or use the managed Cloud for **$1.99 per user per month or $19.99 per user per year**. The Cloud plan comes with a **45-day free trial**, no card required, so a household can try it together before committing.
 
 ### Pros and Cons
 
@@ -222,7 +222,7 @@ The table leads with the sharing model, because for a household that is the deci
 
 | Product | Sharing model | Price model | Platforms | Privacy / data |
 |---|---|---|---|---|
-| **Econumo** | Separate logins; access set per account and per budget | Free self‑host, or **$29.99 one‑time** Cloud (no subscription) | Web + installable app (PWA) | Manual entry, CSV import & REST API; self‑host option; no bank sync |
+| **Econumo** | Separate logins; access set per account and per budget | Free self‑host, or Cloud subscription (**$19.99/yr** per user) | Web + installable app (PWA) | Manual entry, CSV import & REST API; self‑host option; no bank sync |
 | YNAB (You Need A Budget) | One plan shared with up to 6 people | Subscription; 34‑day free trial | Web, iOS, Android | Bank‑linked (US, CA, UK, EU) |
 | Monarch Money | Unlimited collaborators; shared household view plus private accounts | Subscription; no permanent free tier | Web, iOS, Android | Bank‑linked |
 | Quicken Simplifi | Space Sharing: invite one extra member who signs in with their own Quicken ID — no shared credentials | Subscription (billed annually) | Web, iOS, Android | Bank‑linked (US only) |
@@ -259,7 +259,7 @@ You don't need to trial all twelve. Start from your household's shape, and two o
 
 ### Decision checklist by household shape
 
-*   **A couple sharing one budget.** You want separate logins, shared joint envelopes, and private personal accounts. Look at Econumo (per-account, per-budget access, one-time payment), Monarch (subscription, unlimited collaborators), or Honeydue (free, couple-focused).
+*   **A couple sharing one budget.** You want separate logins, shared joint envelopes, and private personal accounts. Look at Econumo (per-account, per-budget access, free to self-host), Monarch (subscription, unlimited collaborators), or Honeydue (free, couple-focused).
 *   **A family with kids.** Split the job: run the household budget in a shared app (Econumo, YNAB, or Goodbudget) and, if you want the kids handling real money, add a card-based teaching tool like FamZoo. Don't expect one app to do both jobs well.
 *   **An expat or cross-border household.** Multiple currencies is the deciding constraint. Econumo handles multi-currency natively — each account stays in its own currency and the budget reconciles everything into one — where most US-centric apps assume a single currency.
 

@@ -124,7 +124,8 @@ Self-Hosted.
 
 **Econumo at app.econumo.com**
 A new account starts with a 45-day free trial, and no payment card is required
-to sign up. To keep using Econumo after the trial, make a one-time payment.
+to sign up. To keep using Econumo after the trial, subscribe for $1.99 per user
+per month or $19.99 per user per year.
 See [Econumo Editions](/docs/edition/) for details.
 
 **Econumo Self-Hosted**

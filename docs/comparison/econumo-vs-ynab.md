@@ -6,7 +6,7 @@ YNAB is the app that made envelope budgeting mainstream, and most tools in this
 space — Econumo included — owe something to it. It is also proprietary,
 cloud-only, and **$109 per year**.
 
-If you like the YNAB method but not the subscription, the lock-in, or the
+If you like the YNAB method but not the price, the lock-in, or the
 single-currency limit, this comparison is for you. If you want the polished
 product with real bank sync and excellent mobile apps, YNAB is still very good at
 being YNAB.
@@ -16,8 +16,9 @@ being YNAB.
 Choose **YNAB** if you want automatic bank import, best-in-class native mobile
 apps, and a mature, supported product — and the price is acceptable to you.
 Choose **Econumo** if you want to **own your data**, budget in **more than one
-currency**, or stop paying a subscription: self-hosting is free forever, and the
-hosted account is a **single $29.99 payment**.
+currency**, or pay less: self-hosting is free forever, and the hosted
+account is **$19.99 per user per year** (or $1.99 a month), under YNAB's
+$109 for households of up to five.
 
 ---
 
@@ -27,10 +28,10 @@ hosted account is a **single $29.99 payment**.
 |---|---|---|
 | **Licence** | MIT, open source | Proprietary, closed source |
 | **Self-hosting** | ✅ | ❌ Cloud only |
-| **Price** | Free self-hosted; $29.99 one-time cloud | **$14.99/mo or $109/yr** |
-| **Free trial** | Free forever, self-hosted | 34 days, no card required |
+| **Price** | Free self-hosted; cloud $1.99/mo or $19.99/yr per user | **$14.99/mo or $109/yr** |
+| **Free trial** | Cloud: 45 days, no card required; self-hosted is free | 34 days, no card required |
 | **Student offer** | n/a — free | Free for 365 days |
-| **People per plan** | $29.99 per user (one-time) | Up to 6 people, one subscription |
+| **People per plan** | Priced per user | Up to 6 people, one subscription |
 | **Budgeting method** | Envelope | Zero-based envelope (the Four Rules) |
 | **Multi-currency** | ✅ Native, per account | ❌ One currency per budget |
 | **Bank sync** | ❌ CSV import | ✅ Plaid + MX (US, CA, 18 EU countries) |
@@ -39,8 +40,8 @@ hosted account is a **single $29.99 payment**.
 | **API** | ✅ REST + Swagger, no rate limit | ✅ REST, 200 requests/hour |
 | **Export** | CSV | CSV |
 
-*Figures observed 18–19 July 2026 from ynab.com and Econumo's documentation. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+*Figures observed 18–19 July 2026 from ynab.com and Econumo's documentation. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -49,22 +50,24 @@ re-checked 24 November 2026 against its billing portal.*
 | | Econumo | YNAB |
 |---|---|---|
 | Self-hosted | **Free, forever** | Not possible |
-| Hosted, 1 year | $29.99 one-time | $109 |
-| Hosted, 3 years | $29.99 one-time | $327 |
-| Hosted, 5 years | $29.99 one-time | $545 |
+| Hosted, 1 year | $19.99 | $109 |
+| Hosted, 3 years | $59.97 | $327 |
+| Hosted, 5 years | $99.95 | $545 |
 
 YNAB costs **$14.99 per month, or $109 per year** if paid annually. It offers a
 generous **34-day free trial with no credit card**, and students get a **free
 365-day subscription** with proof of enrolment.
 
 Econumo's self-hosted edition is free indefinitely. The hosted cloud account is a
-**single $29.99 payment per user** — not a subscription.
+subscription too, at **$19.99 per user per year** or $1.99 a month, with a
+45-day free trial and no card required. The table uses the annual plan.
 
-Over five years that is roughly **$29.99 against $545**.
+Over five years that is **$99.95 against $545** for one person.
 
 To be fair to YNAB: a single subscription covers **up to six people** with shared
-data, so a large household spreads that cost further than the per-user comparison
-suggests. And YNAB is a supported commercial product with staff, onboarding
+data, while Econumo Cloud is priced per user. Two people pay $39.98 a year on
+Econumo against $109 on YNAB, and five pay $99.95, but at six people Econumo
+costs more ($119.94). And YNAB is a supported commercial product with staff, onboarding
 material and customer service — self-hosting Econumo means you are your own
 sysadmin.
 
@@ -155,10 +158,11 @@ support are all things a subscription pays for.
 
 ## Where Econumo is better
 
-**Price.** $29.99 once against $109 every year.
+**Price.** $19.99 a year per user against $109 (cheaper for up to five
+people), or nothing if you self-host.
 
-**You own it.** MIT-licensed, self-hostable, and yours to keep. No subscription
-lapse can lock you out of your own history.
+**You own it.** MIT-licensed, self-hostable, and yours to keep. Self-hosted, no
+subscription lapse can lock you out of your own history.
 
 **Multi-currency.** Native, versus not supported within a budget.
 
@@ -184,11 +188,12 @@ at 200 requests per hour and requires an active subscription.
 
 **Choose Econumo if:**
 
-- You want to stop paying a subscription
+- You want to pay less than $109 a year (up to five people), or nothing by
+  self-hosting
 - You want to **own and self-host** your financial data
 - You budget across **multiple currencies**
 - You are comfortable entering transactions manually or via CSV
-- You want a hosted account for a **single $29.99 payment**
+- You want a hosted account for **$19.99 per user per year**
 
 If you like the YNAB method but want it free and open source, Econumo and
 [Actual Budget](/docs/comparison/econumo-vs-actualbudget/) are the two strongest

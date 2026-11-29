@@ -211,7 +211,8 @@ Self-Hosted.
 
 **Econumo at app.econumo.com**
 A new account starts with a 45-day free trial, and no payment card is required
-to sign up. To keep using Econumo after the trial, make a one-time payment.
+to sign up. To keep using Econumo after the trial, subscribe for $1.99 per user
+per month or $19.99 per user per year.
 See [Econumo Editions](/docs/edition/) for details.
 
 **Econumo Self-Hosted**
@@ -4634,9 +4635,9 @@ Across every comparison, the same three differences keep appearing:
 2. **Family sharing is built in.** You connect by invitation and set an access
    level per account and per budget — no identity provider to run. See
    [Shared Access](/docs/user-guide/shared-access/).
-3. **Hosting is a one-time payment.** Self-hosting is free forever; the hosted
-   cloud is a single $29.99 payment per user rather than a subscription. See
-   [Editions](/docs/edition/).
+3. **Hosting is cheap or free.** Self-hosting is free forever, with no
+   subscription; the hosted cloud is $19.99 per user per year, or $1.99 a month,
+   after a 45-day free trial. See [Editions](/docs/edition/).
 
 And the recurring trade-off to be aware of:
 
@@ -4677,7 +4678,7 @@ want **built-in family sharing** without standing up an identity provider, or wa
 |---|---|---|
 | **Licence** | MIT | MIT |
 | **Self-hosted price** | Free | Free |
-| **Hosted price** | $29.99 one-time, per user | No first-party hosting (PikaPods ≈ $1.50/mo) |
+| **Hosted price** | $1.99/mo or $19.99/yr, per user | No first-party hosting (PikaPods ≈ $1.50/mo) |
 | **GitHub stars** | 79 | 27,595 |
 | **Contributors** | Small core team | 463 |
 | **Releases to date** | 24 | 59 |
@@ -4695,8 +4696,8 @@ want **built-in family sharing** without standing up an identity provider, or wa
 | **REST API** | ✅ OpenAPI / Swagger | ✅ API + CLI |
 
 *Figures observed 19 July 2026 from the GitHub API and each project's official
-documentation. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+documentation. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -4720,15 +4721,15 @@ network use of a modified version obliges you to publish your changes.
 | | Econumo | Actual Budget |
 |---|---|---|
 | Self-hosted | **Free** | **Free** |
-| Hosted by the project | **$29.99 one-time**, per user | Not offered |
+| Hosted by the project | **$19.99/year** or $1.99/month, per user | Not offered |
 | Hosted by a partner | — | PikaPods, ≈ $1.50/month |
-| Funding model | Cloud licences | Donations (Open Collective, GitHub Sponsors) |
+| Funding model | Cloud subscriptions | Donations (Open Collective, GitHub Sponsors) |
 
 Self-hosting either app costs nothing but your own infrastructure. The difference
 is what happens when you would rather not run a server.
 
-Econumo sells a **hosted cloud account for a single $29.99 payment per user**.
-There is no subscription and no recurring renewal.
+Econumo sells a **hosted cloud account at $19.99 per user per year**, or $1.99 a
+month, with a 45-day free trial and no card required.
 
 Actual Budget has **no first-party hosted option at all** — a deliberate choice,
 not an oversight. If you want Actual without running Docker yourself, the
@@ -4736,9 +4737,9 @@ documented route is its hosting partner [PikaPods](https://actualbudget.org/docs
 at roughly $1.50 per month as of November 2025, which works out near $18/year
 recurring and shares revenue back with the project.
 
-Over five years the hosted paths land at roughly $29.99 for Econumo against roughly
-$90 for PikaPods-hosted Actual — though PikaPods is a general hosting service and
-that comparison flatters Econumo slightly, since you are also paying for compute.
+Over five years the hosted paths land at $99.95 for one Econumo user on the annual
+plan against roughly $90 for PikaPods-hosted Actual. PikaPods is slightly cheaper;
+Econumo's price buys a hosted service run by the project itself.
 
 ---
 
@@ -4956,8 +4957,8 @@ server.
 - You budget across **multiple currencies**
 - You want **family sharing that works out of the box**, without running an
   identity provider
-- You want a **hosted account for a single $29.99 payment** rather than self-hosting
-  or a subscription
+- You want a **hosted account run by the project itself** ($19.99 per user per
+  year) rather than self-hosting
 - You are running on constrained hardware and want a ~10 MB single binary
 - You prefer deliberate manual entry to automatic import
 
@@ -5017,7 +5018,7 @@ YNAB is the app that made envelope budgeting mainstream, and most tools in this
 space — Econumo included — owe something to it. It is also proprietary,
 cloud-only, and **$109 per year**.
 
-If you like the YNAB method but not the subscription, the lock-in, or the
+If you like the YNAB method but not the price, the lock-in, or the
 single-currency limit, this comparison is for you. If you want the polished
 product with real bank sync and excellent mobile apps, YNAB is still very good at
 being YNAB.
@@ -5027,8 +5028,9 @@ being YNAB.
 Choose **YNAB** if you want automatic bank import, best-in-class native mobile
 apps, and a mature, supported product — and the price is acceptable to you.
 Choose **Econumo** if you want to **own your data**, budget in **more than one
-currency**, or stop paying a subscription: self-hosting is free forever, and the
-hosted account is a **single $29.99 payment**.
+currency**, or pay less: self-hosting is free forever, and the hosted
+account is **$19.99 per user per year** (or $1.99 a month), under YNAB's
+$109 for households of up to five.
 
 ---
 
@@ -5038,10 +5040,10 @@ hosted account is a **single $29.99 payment**.
 |---|---|---|
 | **Licence** | MIT, open source | Proprietary, closed source |
 | **Self-hosting** | ✅ | ❌ Cloud only |
-| **Price** | Free self-hosted; $29.99 one-time cloud | **$14.99/mo or $109/yr** |
-| **Free trial** | Free forever, self-hosted | 34 days, no card required |
+| **Price** | Free self-hosted; cloud $1.99/mo or $19.99/yr per user | **$14.99/mo or $109/yr** |
+| **Free trial** | Cloud: 45 days, no card required; self-hosted is free | 34 days, no card required |
 | **Student offer** | n/a — free | Free for 365 days |
-| **People per plan** | $29.99 per user (one-time) | Up to 6 people, one subscription |
+| **People per plan** | Priced per user | Up to 6 people, one subscription |
 | **Budgeting method** | Envelope | Zero-based envelope (the Four Rules) |
 | **Multi-currency** | ✅ Native, per account | ❌ One currency per budget |
 | **Bank sync** | ❌ CSV import | ✅ Plaid + MX (US, CA, 18 EU countries) |
@@ -5050,8 +5052,8 @@ hosted account is a **single $29.99 payment**.
 | **API** | ✅ REST + Swagger, no rate limit | ✅ REST, 200 requests/hour |
 | **Export** | CSV | CSV |
 
-*Figures observed 18–19 July 2026 from ynab.com and Econumo's documentation. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+*Figures observed 18–19 July 2026 from ynab.com and Econumo's documentation. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -5060,22 +5062,24 @@ re-checked 24 November 2026 against its billing portal.*
 | | Econumo | YNAB |
 |---|---|---|
 | Self-hosted | **Free, forever** | Not possible |
-| Hosted, 1 year | $29.99 one-time | $109 |
-| Hosted, 3 years | $29.99 one-time | $327 |
-| Hosted, 5 years | $29.99 one-time | $545 |
+| Hosted, 1 year | $19.99 | $109 |
+| Hosted, 3 years | $59.97 | $327 |
+| Hosted, 5 years | $99.95 | $545 |
 
 YNAB costs **$14.99 per month, or $109 per year** if paid annually. It offers a
 generous **34-day free trial with no credit card**, and students get a **free
 365-day subscription** with proof of enrolment.
 
 Econumo's self-hosted edition is free indefinitely. The hosted cloud account is a
-**single $29.99 payment per user** — not a subscription.
+subscription too, at **$19.99 per user per year** or $1.99 a month, with a
+45-day free trial and no card required. The table uses the annual plan.
 
-Over five years that is roughly **$29.99 against $545**.
+Over five years that is **$99.95 against $545** for one person.
 
 To be fair to YNAB: a single subscription covers **up to six people** with shared
-data, so a large household spreads that cost further than the per-user comparison
-suggests. And YNAB is a supported commercial product with staff, onboarding
+data, while Econumo Cloud is priced per user. Two people pay $39.98 a year on
+Econumo against $109 on YNAB, and five pay $99.95, but at six people Econumo
+costs more ($119.94). And YNAB is a supported commercial product with staff, onboarding
 material and customer service — self-hosting Econumo means you are your own
 sysadmin.
 
@@ -5166,10 +5170,11 @@ support are all things a subscription pays for.
 
 ## Where Econumo is better
 
-**Price.** $29.99 once against $109 every year.
+**Price.** $19.99 a year per user against $109 (cheaper for up to five
+people), or nothing if you self-host.
 
-**You own it.** MIT-licensed, self-hostable, and yours to keep. No subscription
-lapse can lock you out of your own history.
+**You own it.** MIT-licensed, self-hostable, and yours to keep. Self-hosted, no
+subscription lapse can lock you out of your own history.
 
 **Multi-currency.** Native, versus not supported within a budget.
 
@@ -5195,11 +5200,12 @@ at 200 requests per hour and requires an active subscription.
 
 **Choose Econumo if:**
 
-- You want to stop paying a subscription
+- You want to pay less than $109 a year (up to five people), or nothing by
+  self-hosting
 - You want to **own and self-host** your financial data
 - You budget across **multiple currencies**
 - You are comfortable entering transactions manually or via CSV
-- You want a hosted account for a **single $29.99 payment**
+- You want a hosted account for **$19.99 per user per year**
 
 If you like the YNAB method but want it free and open source, Econumo and
 [Actual Budget](/docs/comparison/econumo-vs-actualbudget/) are the two strongest
@@ -5279,7 +5285,7 @@ per-user sharing.
 | | Econumo | Firefly III |
 |---|---|---|
 | **Licence** | MIT | AGPL-3.0-or-later |
-| **Price** | Free self-hosted; $29.99 one-time cloud | Free, self-host only |
+| **Price** | Free self-hosted; cloud $1.99/mo or $19.99/yr | Free, self-host only |
 | **GitHub stars** | 79 | 24,070 |
 | **Forks** | 2 | 2,229 |
 | **Contributors** | small core team | 177 (89% of commits by one person) |
@@ -5301,8 +5307,8 @@ per-user sharing.
 | **API** | ✅ REST + Swagger | ✅ Extensive REST + webhooks |
 
 *Figures observed 18 July 2026 from the GitHub API, Docker Hub and Firefly III's
-official documentation. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+official documentation. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -5325,7 +5331,7 @@ through GitHub Sponsors, Patreon, Ko-fi and Liberapay, and the author describes 
 plainly as *"a side gig."*
 
 Econumo's self-hosted edition is likewise free, with an optional hosted account at
-**$29.99 one-time per user** for those who would rather not run a server. Firefly III
+**$19.99 per user per year** (or $1.99 a month) for those who would rather not run a server. Firefly III
 has no equivalent — third-party hosts list it, but that is not a project offering.
 
 ---
@@ -5563,7 +5569,7 @@ dead since January 2020. The project positions its REST API as the mobile story.
 - **Multi-currency budgeting** — budgets that actually combine currencies
 - **Setup** — one small binary versus a PHP stack, cron job and second app
 - **Licence** — MIT rather than AGPL
-- **Hosted option** — $29.99 one-time, or self-host free
+- **Hosted option** — $19.99 per user per year, or self-host free
 
 ---
 
@@ -5584,7 +5590,7 @@ dead since January 2020. The project positions its REST API as the mobile story.
 - You want to **share a budget with your household**, each person with their own login
 - You want **multi-currency budgets** that combine into one set of totals
 - You want a small, simple deployment
-- You want the option of a hosted account for a single $29.99 payment
+- You want the option of a hosted account at $19.99 per user per year
 
 Start a free [Econumo trial](https://app.econumo.com/register), or try the
 [Firefly III demo](https://demo.firefly-iii.org) — both run in a browser.
@@ -5690,7 +5696,7 @@ better served waiting rather than switching twice.
 |---|---|---|---|
 | **Status** | ✅ Active | ❌ **Archived Jul 2025** | ✅ Active |
 | **Licence** | MIT | AGPL-3.0 | AGPL-3.0 |
-| **Price** | Free self-hosted; $29.99 one-time cloud | — | Free, self-hosted |
+| **Price** | Free self-hosted; cloud $1.99/mo or $19.99/yr | — | Free, self-hosted |
 | **GitHub stars** | 79 | 54,351 (frozen) | 9,065 |
 | **Last release** | v1.1.1 (19 Jul 2026) | v0.6.0 (24 Jul 2025) | v0.7.2 (1 Jul 2026) |
 | **Total releases** | 24 | 28 | 20 |
@@ -5705,8 +5711,8 @@ better served waiting rather than switching twice.
 | **AI assistant** | ❌ | ✅ | ✅ Optional |
 
 *Figures observed 19 July 2026 from the GitHub API and each project's
-documentation. Maybe's figures are frozen at archive time. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+documentation. Maybe's figures are frozen at archive time. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -5873,7 +5879,7 @@ Maybe's Synth shutdown could not happen to it.
 trademarked its name, which is why the fork had to be renamed — that is what
 AGPL-plus-trademark looks like in practice.
 
-**A hosted option.** $29.99 one-time per user, or self-host free. Sure offers
+**A hosted option.** $19.99 per user per year, or self-host free. Sure offers
 self-hosting only.
 
 ---
@@ -5969,7 +5975,7 @@ excellent at that.
 | | Econumo | ezBookkeeping |
 |---|---|---|
 | **Licence** | MIT | MIT |
-| **Price** | Free self-hosted; $29.99 one-time cloud | Free, self-host only |
+| **Price** | Free self-hosted; cloud $1.99/mo or $19.99/yr | Free, self-host only |
 | **GitHub stars** | 79 | 5,239 |
 | **Releases to date** | 24 | 22 |
 | **In development since** | 2020 | October 2020 |
@@ -5989,8 +5995,8 @@ excellent at that.
 | **2FA** | — | ✅ TOTP, WebAuthn, OIDC |
 
 *Figures observed 18–19 July 2026 from the GitHub API and each project's official
-documentation. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+documentation. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -6002,11 +6008,12 @@ The projects differ in how they sustain themselves. ezBookkeeping is unusually
 absolutist — its FAQ states there are no paid features and that the project
 **does not accept donations or sponsorships**, and there is no official hosted
 service. Econumo funds development through an optional hosted cloud account
-(**$29.99 one-time per user**) while the self-hosted edition stays free.
+(**$19.99 per user per year**, or $1.99 a month) while the self-hosted edition
+stays free.
 
 If you object on principle to a project having any commercial arm at all,
-ezBookkeeping's position is the purer one. If you would rather pay once and not
-run a server, only Econumo offers that.
+ezBookkeeping's position is the purer one. If you would rather pay for a hosted
+account than run a server, only Econumo offers that.
 
 ---
 
@@ -6219,7 +6226,7 @@ three well.
 | | Econumo | GnuCash |
 |---|---|---|
 | **Licence** | MIT | GPL-2.0-or-later / GPL-3.0 |
-| **Price** | Free self-hosted; $29.99 one-time cloud | Free |
+| **Price** | Free self-hosted; cloud $1.99/mo or $19.99/yr | Free |
 | **In development since** | 2020 | 1997 |
 | **First public release** | November 2024 | 1998 |
 | **GitHub stars** | 79 | 4,290 |
@@ -6240,8 +6247,8 @@ three well.
 | **API** | ✅ REST + Swagger | ❌ Python/Scheme bindings only |
 
 *Figures observed 18–19 July 2026 from the GitHub API, gnucash.org and each
-project's documentation. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+project's documentation. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -6266,7 +6273,8 @@ any later version", with an OpenSSL linking exception on some files.*
 
 Both are free. GnuCash has no paid tier, no hosted service and no commercial
 edition — it is funded by donations. Econumo's self-hosted edition is likewise
-free, with an optional hosted cloud account at **$29.99 one-time per user**.
+free, with an optional hosted cloud account at **$19.99 per user per year** (or
+$1.99 a month).
 
 Since GnuCash runs on your own desktop, there is nothing to host and no running
 cost either way.
@@ -6441,7 +6449,7 @@ Econumo asks you to understand envelopes, and nothing more.
 - You want to use it **from a phone or any browser**
 - You want to **share a budget with your partner or family**, each with a login
 - You want multi-currency budgeting without an accounting course
-- You want a hosted option for a single $29.99 payment
+- You want a hosted option at $19.99 per user per year
 
 These tools are different enough that "both" is a reasonable answer — GnuCash for
 the books and investments, Econumo for the household budget. You can try Econumo

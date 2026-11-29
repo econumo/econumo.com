@@ -27,7 +27,7 @@ excellent at that.
 | | Econumo | ezBookkeeping |
 |---|---|---|
 | **Licence** | MIT | MIT |
-| **Price** | Free self-hosted; $29.99 one-time cloud | Free, self-host only |
+| **Price** | Free self-hosted; cloud $1.99/mo or $19.99/yr | Free, self-host only |
 | **GitHub stars** | 79 | 5,239 |
 | **Releases to date** | 24 | 22 |
 | **In development since** | 2020 | October 2020 |
@@ -47,8 +47,8 @@ excellent at that.
 | **2FA** | — | ✅ TOTP, WebAuthn, OIDC |
 
 *Figures observed 18–19 July 2026 from the GitHub API and each project's official
-documentation. Econumo's Cloud price ($29.99)
-re-checked 24 November 2026 against its billing portal.*
+documentation. Econumo's Cloud prices
+are as of November 2026.*
 
 ---
 
@@ -60,11 +60,12 @@ The projects differ in how they sustain themselves. ezBookkeeping is unusually
 absolutist — its FAQ states there are no paid features and that the project
 **does not accept donations or sponsorships**, and there is no official hosted
 service. Econumo funds development through an optional hosted cloud account
-(**$29.99 one-time per user**) while the self-hosted edition stays free.
+(**$19.99 per user per year**, or $1.99 a month) while the self-hosted edition
+stays free.
 
 If you object on principle to a project having any commercial arm at all,
-ezBookkeeping's position is the purer one. If you would rather pay once and not
-run a server, only Econumo offers that.
+ezBookkeeping's position is the purer one. If you would rather pay for a hosted
+account than run a server, only Econumo offers that.
 
 ---
 
