@@ -129,7 +129,12 @@ The last two Preferences each open a dialog with a single switch:
 **Note**
 Neither switch touches your budgets, transactions, or any other data in your
 account. Your financial data and personal information, such as your name or
-email, are never included in usage statistics and never sent to the AI.
+email, are never included in usage statistics. Each AI feature sends only what
+it needs and tells you what that is. An
+[AI assistant you connect](/docs/user-guide/ai-assistants/) is separate: it can
+read and change all of your data, and the AI features switch doesn't affect it.
+See [AI features](/docs/legal/privacy-policy/#6-ai-features) in the Privacy
+Policy for how this works and the providers involved.
 
 ---
 ## Sign-in methods
