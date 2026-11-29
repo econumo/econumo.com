@@ -20,8 +20,9 @@ These Terms are effective from the date you first use the Software.
 Econumo offers different versions to suit your needs:
 
 - **Econumo**: The hosted service at [app.econumo.com](https://app.econumo.com/), for individuals and families who
-  prefer easy, remote access to financial management tools. Operated by us, it provides lifetime access after a
-  one-time payment.
+  prefer easy, remote access to financial management tools. Operated by us, it is offered as a monthly or annual
+  subscription. If you bought lifetime access to Econumo before subscriptions were introduced, you keep lifetime
+  access for as long as we operate Econumo.
 
 - **Econumo Self-Hosted**: A free, open-source version of the platform that you run on your own infrastructure, for
   individuals and families who value privacy and control over their finances.
@@ -56,10 +57,25 @@ acts as the Merchant of Record for all orders. Paddle handles billing, payment p
 customer payment inquiries. Your order confirmation and receipt are issued by Paddle. By purchasing Econumo you
 also agree to Paddle's [Checkout Buyer Terms](https://www.paddle.com/legal/checkout-buyer-terms).
 
+### Subscriptions
+
+- **Billing**: **Econumo** is billed in advance, every month or every year depending on the plan you choose.
+- **Automatic renewal**: Your subscription renews automatically at the end of each billing period, and Paddle
+  charges your saved payment method, until you cancel.
+- **Cancelling**: You can cancel at any time from the billing page linked in your Econumo account (**Manage**).
+  Cancelling stops the next renewal. You keep access until the end of the period you have already paid for.
+- **Changing plans**: To move between monthly and annual billing, cancel your subscription and subscribe to the
+  other plan once the period you have paid for ends.
+- **Promotional discounts**: A discount applies as described when it is offered: a monthly discount for the stated
+  number of monthly payments, and an annual discount for the first year only. Each promotion can be used once per
+  subscription.
+- **Failed payments**: If a renewal payment fails, Paddle retries it. If it still hasn't succeeded after a short grace
+  period, your account becomes read-only until the payment goes through.
+
 ### Refunds
 
-You can request a full refund of an **Econumo** purchase within 14 days of purchase, either through Paddle or by
-contacting us. After that period, refunds are issued at our discretion. Refunds are paid to the original payment
+You can request a full refund within 14 days of the first payment of an **Econumo** subscription, and within 14 days
+of each annual renewal, either through Paddle or by contacting us. Other payments are refunded at our discretion. Refunds are paid to the original payment
 method, and your statutory consumer rights are not affected. See our [Refund Policy](/docs/legal/refund-policy/)
 for full details.
 
@@ -95,8 +111,9 @@ outcomes resulting from your use of the financial management tools.
 
 ## 11. Price Changes
 
-Prices may change as we improve and expand Econumo. Any changes in pricing will not affect purchases you've already
-made.
+Prices may change as we improve and expand Econumo. A price change does not affect lifetime access you have already
+bought. For a subscription, a new price applies only from your first renewal that falls at least 30 days after we
+notify you, by email or in your Econumo account. You can cancel before then to avoid the new price.
 
 ## 12. Changes to These Terms
 
@@ -129,4 +146,4 @@ These Terms are governed by the laws of Canada, without regard to conflict of la
 If you have any questions or concerns, please reach out: econumo@gmail.com
 
 ---
-Last Updated: September 5, 2026
+Last Updated: November 29, 2026

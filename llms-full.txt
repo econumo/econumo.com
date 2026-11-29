@@ -6648,8 +6648,9 @@ These Terms are effective from the date you first use the Software.
 Econumo offers different versions to suit your needs:
 
 - **Econumo**: The hosted service at [app.econumo.com](https://app.econumo.com/), for individuals and families who
-  prefer easy, remote access to financial management tools. Operated by us, it provides lifetime access after a
-  one-time payment.
+  prefer easy, remote access to financial management tools. Operated by us, it is offered as a monthly or annual
+  subscription. If you bought lifetime access to Econumo before subscriptions were introduced, you keep lifetime
+  access for as long as we operate Econumo.
 
 - **Econumo Self-Hosted**: A free, open-source version of the platform that you run on your own infrastructure, for
   individuals and families who value privacy and control over their finances.
@@ -6684,10 +6685,25 @@ acts as the Merchant of Record for all orders. Paddle handles billing, payment p
 customer payment inquiries. Your order confirmation and receipt are issued by Paddle. By purchasing Econumo you
 also agree to Paddle's [Checkout Buyer Terms](https://www.paddle.com/legal/checkout-buyer-terms).
 
+### Subscriptions
+
+- **Billing**: **Econumo** is billed in advance, every month or every year depending on the plan you choose.
+- **Automatic renewal**: Your subscription renews automatically at the end of each billing period, and Paddle
+  charges your saved payment method, until you cancel.
+- **Cancelling**: You can cancel at any time from the billing page linked in your Econumo account (**Manage**).
+  Cancelling stops the next renewal. You keep access until the end of the period you have already paid for.
+- **Changing plans**: To move between monthly and annual billing, cancel your subscription and subscribe to the
+  other plan once the period you have paid for ends.
+- **Promotional discounts**: A discount applies as described when it is offered: a monthly discount for the stated
+  number of monthly payments, and an annual discount for the first year only. Each promotion can be used once per
+  subscription.
+- **Failed payments**: If a renewal payment fails, Paddle retries it. If it still hasn't succeeded after a short grace
+  period, your account becomes read-only until the payment goes through.
+
 ### Refunds
 
-You can request a full refund of an **Econumo** purchase within 14 days of purchase, either through Paddle or by
-contacting us. After that period, refunds are issued at our discretion. Refunds are paid to the original payment
+You can request a full refund within 14 days of the first payment of an **Econumo** subscription, and within 14 days
+of each annual renewal, either through Paddle or by contacting us. Other payments are refunded at our discretion. Refunds are paid to the original payment
 method, and your statutory consumer rights are not affected. See our [Refund Policy](/docs/legal/refund-policy/)
 for full details.
 
@@ -6723,8 +6739,9 @@ outcomes resulting from your use of the financial management tools.
 
 ## 11. Price Changes
 
-Prices may change as we improve and expand Econumo. Any changes in pricing will not affect purchases you've already
-made.
+Prices may change as we improve and expand Econumo. A price change does not affect lifetime access you have already
+bought. For a subscription, a new price applies only from your first renewal that falls at least 30 days after we
+notify you, by email or in your Econumo account. You can cancel before then to avoid the new price.
 
 ## 12. Changes to These Terms
 
@@ -6757,7 +6774,7 @@ These Terms are governed by the laws of Canada, without regard to conflict of la
 If you have any questions or concerns, please reach out: econumo@gmail.com
 
 ---
-Last Updated: September 5, 2026
+Last Updated: November 29, 2026
 
 ---
 
@@ -6785,38 +6802,49 @@ can also run **Econumo Self-Hosted** for free to see whether the Software meets 
 
 ## 3. Refund Window
 
-If Econumo does not work out for you, you can request a **full refund within 14 days of purchase**, no questions
-asked. To request a refund, either:
+If Econumo does not work out for you, you can request a **full refund**, no questions asked, within **14 days** of:
+
+- the first payment of your subscription, monthly or annual;
+- each annual renewal payment;
+- a lifetime purchase made before subscriptions were introduced.
+
+To request a refund, either:
 
 - Contact Paddle directly at [paddle.net](https://paddle.net/), using the email address you used at checkout or the
   order details from your receipt; or
 - Email us at [econumo@gmail.com](mailto:econumo@gmail.com) with your order number, and we will arrange the refund
   with Paddle on your behalf.
 
-## 4. After the Refund Window
+## 4. After the Refund Window and Monthly Renewals
 
-After the 14-day window has passed, refunds are issued at our discretion. We will consider a refund in exceptional
+After the 14-day window has passed, and for monthly renewal payments, refunds are issued at our discretion. We will consider a refund in exceptional
 cases, for example when a technical issue caused by us prevents you from using Econumo and we have been unable
 to resolve it. Please contact us at [econumo@gmail.com](mailto:econumo@gmail.com) and describe the problem.
 
 ## 5. How Refunds Are Paid
 
-Refunds are issued to the original payment method used for the purchase. Depending on your bank or card issuer, it
+Refunds are issued to the original payment method used for the payment. Depending on your bank or card issuer, it
 may take several business days for the refund to appear on your statement. Once a refund is issued, access to
-Econumo for the refunded purchase is revoked.
+Econumo for the period that payment covered ends. A partial refund counts as a refund of that payment.
 
-## 6. Your Statutory Rights
+## 6. Refunds and Your Subscription
+
+When we refund a subscription payment, we also cancel the subscription so that you are not charged again, unless
+you ask us to keep it. If you only want to stop future payments, you don't need a refund: cancel from the billing
+page linked in your Econumo account, and you keep access until the end of the period you have paid for.
+
+## 7. Your Statutory Rights
 
 Nothing in this policy limits any rights you have under applicable consumer protection law. In particular, if you are
 a consumer in the European Union, the United Kingdom, or another jurisdiction with statutory withdrawal or
 cancellation rights, those rights are not affected by this policy.
 
-## 7. Changes to This Policy
+## 8. Changes to This Policy
 
 We may update this Refund Policy from time to time. We will post changes on this page with a new effective date.
 Changes do not affect purchases made before they take effect.
 
-## 8. Contact Us
+## 9. Contact Us
 
 If you have any questions about this Refund Policy, please reach out: econumo@gmail.com
 
