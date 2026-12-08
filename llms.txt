@@ -1,6 +1,6 @@
 # Econumo
 
-> Econumo is an open-source budgeting app for personal, couple, and family finances — multi-currency, joint accounts, and shared budgets. Cloud or self-hosted.
+> Econumo is an open-source budget planner: plan the year month by month, keep accounts in their own currencies, share the ones you choose. Cloud or self-hosted.
 
 ## Documentation
 
