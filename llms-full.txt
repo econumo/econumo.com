@@ -4804,11 +4804,11 @@ amounts are right. Those are yours to check.
 ---
 ## Share it with the community
 
-Wrote a bridge for a real bank? Make sure the checker passes, then open a pull
-request that adds a line to the **Community bridges** list in the
-[example bridge's README](https://github.com/econumo/bridge-example#community-bridges):
-the bank or service, the country, and a link to your repository. Other
-self-hosters find bridges there.
+Wrote a bridge for a real bank? Make sure the checker passes, then
+[open an issue](https://github.com/econumo/econumo/issues/new?title=Community%20bridge%3A%20&body=Bank%20or%20service%3A%0ACountry%3A%0ARepository%3A%0A) in the Econumo repository with the bank or service,
+the country, and a link to your repository. We add it to the
+[Community bridges](https://github.com/econumo/econumo#community-bridges) list
+in Econumo's README, where other self-hosters find bridges.
 
 ---
 
