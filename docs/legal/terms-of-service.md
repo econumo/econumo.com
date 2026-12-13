@@ -133,9 +133,42 @@ If we terminate **Econumo**:
 - **Data Export**: You'll have the ability to export your data within three months of the termination announcement.
   After that period, data will be deleted.
 
+#### Inactive Accounts
+
+We delete the data of **Econumo** accounts that have not been used for 12 months, or for the period you chose
+at the top of **Settings → Personal settings → Delete my data** (6, 12 or 24 months). Accounts that had lifetime
+access on the day this rule took effect have 36 months unless their owner chose otherwise. For an account that
+existed before this rule took effect, the period is counted from that day or from the account's last use,
+whichever is later. Before anything is deleted, we
+email the address on the account; signing in after that keeps the account and its data. An account connected to
+another person's account is not deleted for inactivity while that person still uses Econumo. The rule applies to
+every account, whether or not it has a paid plan. Our [Privacy Policy](/docs/legal/privacy-policy/) describes
+what is deleted and what remains.
+
 ### By You
 
-You can stop using our services at any time. To delete your account or export data, contact us at econumo@gmail.com.
+You can stop using our services at any time.
+
+- **Export**: You can export your transactions from within **Econumo** at any time; see
+  [CSV Import & Export](/docs/user-guide/csv-import-export/).
+- **Delete your data**: In **Econumo**, open **Settings → Personal settings → Delete my data**. We confirm the request with a code sent
+  to your email address and delete the data within 30 days. Signing in again before the data is deleted cancels
+  the request. People you share accounts or budgets with keep their own data, including transactions you entered
+  in their accounts.
+- You can also ask us to do either for you at econumo@gmail.com.
+- On **Econumo Self-Hosted**, the person who runs the installation decides whether and when data is deleted.
+
+### Purchases When Data Is Deleted
+
+This applies whether the data is deleted at your request or because the account was inactive.
+
+- **Subscriptions**: An active subscription is cancelled when the data is deleted, and it keeps renewing until
+  then. To stop it sooner, cancel the subscription before you schedule the deletion. After that you can still cancel
+  it without signing in, through Paddle at [paddle.net](https://paddle.net/) or by emailing us. Deleting your
+  data does not by itself entitle you to a refund; our [Refund Policy](/docs/legal/refund-policy/) applies.
+- **Lifetime access**: A lifetime purchase is not lost. If you register again with the same email address and
+  confirm that the address is yours, lifetime access is restored on the new account. The data that was deleted
+  cannot be restored.
 
 ## 14. Governing Law
 
@@ -146,4 +179,4 @@ These Terms are governed by the laws of Canada, without regard to conflict of la
 If you have any questions or concerns, please reach out: econumo@gmail.com
 
 ---
-Last Updated: November 29, 2026
+Last Updated: December 12, 2026

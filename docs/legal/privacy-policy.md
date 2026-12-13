@@ -13,6 +13,7 @@ We may collect and process the following types of information:
 - **Personal Information:** We ask for personal information only when we truly need it to provide a service to you. This may include your name, email address, GitHub account, phone number, and other contact details.
 - **Usage Data:** We automatically collect information about your interactions with our Sites, such as IP address, browser type, pages visited, and the duration of your visit.
 - **Product Analytics:** When you use the App, we collect usage analytics that are linked to your account through a pseudonymous identifier. Section 5 describes exactly what this includes, what it excludes, and how to turn it off.
+- **Account Activity:** The App records the day on which your account was last used (a sign-in, or a request made with a session, an access token or a connected app). On Econumo, the hosted service, we use it only to apply the inactive-account rule in Section 8. On Econumo Self-Hosted it stays in the installation's own database.
 - **Data Used by AI Features:** If AI features are on, the App sends an AI provider only the information a feature needs, and tells you what that is. Section 6 explains how this works and how to turn it off.
 - **Cookies and Tracking Technologies:** We may use cookies, web beacons, and other tracking technologies to enhance your experience on our Sites. You can adjust your browser settings to control cookies; however, disabling cookies may limit certain functionalities.
 - **Affiliate Referrals:** If you arrive at econumo.com through a partner's link, or already carry the referral cookie, the page loads a tracking script from Affonso, the service that runs our affiliate program. It records the visit and stores a referral cookie for 30 days so the partner can be credited (see Section 3). The script is not loaded for other visitors, and nothing from Affonso is loaded in the App (app.econumo.com).
@@ -44,6 +45,7 @@ You have the following choices regarding your information:
 - **Access and Correction:** You may request access to the personal information we hold about you and correct any inaccuracies.
 - **Opt-Out:** You may opt out of receiving promotional emails from us by following the unsubscribe link or contacting us directly.
 - **Product Analytics:** You can turn product analytics off at any time from within the App, under **Settings → Personal settings**, in the "Privacy" section. See Section 5 for details.
+- **Deleting Your Data:** You can delete your Econumo data yourself from within the App, under **Settings → Personal settings → Delete my data**. Section 8 describes what is deleted, when, and what remains.
 - **AI Features:** You can turn AI features off at any time from within the App, under **Settings → Personal settings → AI features**. See Section 6 for details.
 - **Cookie Preferences:** You can modify your browser settings to manage cookie preferences. Blocking or clearing cookies for econumo.com removes the affiliate referral cookie, so an account created afterwards is not linked to a partner.
 
@@ -84,6 +86,41 @@ We implement appropriate security measures to protect your information. However,
 We only retain collected information for as long as necessary to provide you with your requested service. Product analytics events are retained for the period stated in Section 5. Data is stored and protected using commercially acceptable means to prevent loss, theft, unauthorized access, disclosure, copying, use, or modification.
 You may request that we delete your personal information, subject to certain exceptions provided by law.
 
+The rest of this section describes Econumo, the hosted service at app.econumo.com. On Econumo Self-Hosted, the person who runs the installation decides whether and when data is deleted.
+
+### Deleting your data yourself
+
+Open **Settings → Personal settings → Delete my data** in the App. We ask for your password (if your account has one) and for a code that we email to you. The App then asks you to download a file with the transactions of your accounts, and only after that can you schedule the deletion.
+
+- **What happens at once.** Your account is marked for deletion and every session, access token and connected app is signed out.
+- **When the data is deleted.** We review each request by hand and delete the data within 30 days of it.
+- **Changing your mind.** Signing in again before the data is deleted cancels the request, and no data is lost. Access tokens and connected apps have to be set up again.
+- **What is deleted.** Your account and profile, your accounts with their transactions, your budgets, categories, payees, tags, import connections and settings.
+- **People you share with.** Asking for deletion does not disconnect you from them: until the data is deleted they keep seeing the accounts and budgets you shared with them. To stop sharing sooner, remove the connection in the App before you ask for deletion. When the data is deleted, they lose access to what you shared and keep their own data. Transactions you entered in their accounts stay with them, with their descriptions, and a transfer between one of your accounts and one of theirs stays on their side as a balance correction that keeps the description.
+
+### Inactive accounts
+
+We delete the data of accounts that have not been used for a set period. The period is 12 months unless you choose another: in the App, at the top of **Settings → Personal settings → Delete my data**, you can set it to 6, 12 or 24 months. Accounts that had lifetime access on the day this rule took effect were given 36 months, which their owners can shorten in the same place.
+
+A successful sign-in counts as use, and so does any request made as your account, including one made with an access token or a connected app. Changes made offline count once the App sends them. For an account that existed before this rule took effect, the period is counted from the day it took effect or from the account's last use, whichever is later.
+
+- Before anything is deleted, we email the address on the account. Signing in after that keeps the account and its data.
+- An account connected to another person's account (a shared household) is not deleted for inactivity while that person still uses Econumo.
+- The rule applies to every account, whether or not it has a paid plan. Our Terms of Service explain what happens to a purchase.
+
+### After the deletion
+
+Once an account has been deleted, we may send one final notice to its email address, if that address was verified. The notice says that the account was deleted and links to our website and to the Econumo source code; it contains nothing else about you. After that we no longer hold the address, except as described below.
+
+### What we keep after deletion
+
+- **A deletion record.** The former account's internal identifier, the dates on which deletion was requested and carried out, and the reason (your request, inactivity, or an action by us). It holds no name and no financial data, and nothing of your email address except the hash described next.
+- **A lifetime purchase.** If the account had lifetime access, the record also holds a one-way hash of its email address. We use it only to recognise the same address if you register again, so that the purchase can be restored. The address itself is not stored.
+- **Purchase records.** Records of orders and payments are kept by Paddle and by our billing service for as long as tax and accounting rules require.
+- **Product analytics.** Events already collected stay pseudonymous and are deleted on the schedule in Section 5. They are not removed together with the account.
+- **Messages you sent us.** Emails and feedback you sent us are not part of your account and are not deleted with it.
+- **Backups and logs.** Database backups made before the deletion still contain the data until they are rotated out. Our server logs record internal identifiers only, and the provider that delivers our emails keeps its own delivery logs.
+
 ## 9. Data Controller and Processor Role
 
 We act in the capacity of a data controller and a data processor with regard to the personal data processed through Econumo and its services in compliance with applicable data protection laws, including the EU General Data Protection Regulation (GDPR).
@@ -105,4 +142,4 @@ We may update this Privacy Policy from time to time. We will notify you of any m
 If you have any questions about this Privacy Policy or our practices, please contact us at: econumo@gmail.com
 
 ---
-This policy is effective as of 29 November 2026.
+This policy is effective as of 12 December 2026.
