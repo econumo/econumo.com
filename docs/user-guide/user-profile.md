@@ -14,6 +14,7 @@ This section provides an overview of user profiles in Econumo.
   - [How to change your password](/docs/user-guide/user-profile/#how-to-change-your-password)
   - [How to change your default currency](/docs/user-guide/user-profile/#how-to-change-your-default-currency)
   - [How to change the interface language](/docs/user-guide/user-profile/#how-to-change-the-interface-language)
+  - [How to change the number format](/docs/user-guide/user-profile/#how-to-change-the-number-format)
   - [How to switch to dark mode](/docs/user-guide/user-profile/#how-to-switch-to-dark-mode)
 - [Usage statistics and AI features](/docs/user-guide/user-profile/#usage-statistics-and-ai-features)
 - [Sign-in methods](/docs/user-guide/user-profile/#sign-in-methods)
@@ -21,6 +22,8 @@ This section provides an overview of user profiles in Econumo.
 - [App lock](/docs/user-guide/user-profile/#app-lock)
 - [API tokens](/docs/user-guide/user-profile/#api-tokens)
 - [Connected apps](/docs/user-guide/user-profile/#connected-apps)
+- [Notifications](/docs/user-guide/user-profile/#notifications)
+- [Delete my data](/docs/user-guide/user-profile/#delete-my-data)
 
 ---
 ## Accessing your user profile
@@ -96,9 +99,17 @@ before you have an account.
 
 </ScreenshotSet>
 
+### How to change the number format
+
+**Number format**, under **Language**, sets how amounts are written: the
+thousands separator, the decimal mark, and where the currency symbol goes.
+The row shows a sample, such as *$1,234.56*. Open it and pick your country
+or language; each choice shows how *1234.56* will look, for example
+*1.234,56 $* for Germany. Amounts everywhere in the app follow it.
+
 ### How to switch to dark mode
 
-**Theme**, under **Language**, switches Econumo between **Light** and **Dark**.
+**Theme**, under **Number format**, switches Econumo between **Light** and **Dark**.
 **System** follows your device's appearance. The theme applies only to the
 device you set it on.
 
@@ -109,18 +120,19 @@ device you set it on.
 ---
 ## Usage statistics and AI features
 
-The last two Preferences each open a dialog with a single switch:
+**Usage statistics** and **AI features** each open a dialog:
 
 - **Usage statistics** → **Help improve Econumo**. Usage statistics show us
   which features are most popular and what to improve. Switching it off stops
   Econumo from sending in-app usage events right away, and the setting follows
   your account across devices.
-- **AI features** → **Use AI features**. AI helps keep your finances organized
-  — for example with [rule suggestions](/docs/user-guide/import-rules/#ai-rule-suggestions)
-  for imported transactions. This preference appears only when your Econumo
-  server has AI set up, and it is on by default. Turning it off stops
-  everything that would send your data to the AI and removes your open
-  suggestions.
+- **AI features** → **Use AI features**, with a switch for each feature
+  under it: **Auto-categorize**, **Suggest rules** (see
+  [rule suggestions](/docs/user-guide/import-rules/#ai-rule-suggestions)),
+  **Suggest icons** and **Analyze import files**. This preference appears only
+  when your Econumo server has AI set up, and it is on by default. Turning
+  **Use AI features** off stops everything that would send your data to the
+  AI and removes your open suggestions.
 
 <ScreenshotSet>
 
@@ -254,3 +266,45 @@ away.
 
 To connect Claude, Claude Code or Codex step by step, see
 [AI assistants (MCP)](/docs/user-guide/ai-assistants/).
+
+---
+## Notifications
+
+**Notifications**, the last row of Preferences, sets up low balance warnings
+and the daily reminder, and where they reach you: the Inbox or push
+notifications. See [Notifications](/docs/user-guide/notifications/).
+
+---
+## Delete my data
+
+**Danger zone → Delete my data** deletes your accounts with their
+transactions, your budgets, categories, payees, tags and settings.
+
+<ScreenshotSet>
+
+</ScreenshotSet>
+
+1. Read **What will be deleted**. People you share with lose access to the
+   accounts and budgets you shared with them, but keep their own data:
+   transactions you entered in their accounts stay, and transfers with your
+   accounts become corrections.
+2. Enter your password, if you sign in with one, and press **Send
+   confirmation code**.
+3. Enter the code from the email and press **Continue**.
+4. Download your transactions with **Download my transactions**. If the
+   download fails, you can choose **Continue without the file**.
+5. Press **Schedule deletion**.
+
+You are then signed out everywhere and your data is scheduled for deletion.
+Signing in again before it is deleted cancels the deletion.
+
+**Note**
+The people you share with keep seeing what you shared until your data is
+actually deleted. To stop sharing sooner, remove the connection in
+[Shared access](/docs/user-guide/shared-access/) before you start.
+
+**Automatic deletion after inactivity**, at the top of the same page, shows
+how long your account can go unused before Econumo deletes it, and lets you
+pick a different period where your server offers one. Econumo emails you
+before deleting an inactive account, signing in keeps your data, and your
+account is also kept while someone you share with keeps using Econumo.

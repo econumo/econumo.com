@@ -22,6 +22,7 @@ layout, where lists open full-screen and actions live in bottom sheets.
   - [Working offline](/docs/user-guide/#working-offline)
 - [Accounts](/docs/user-guide/accounts/)
   - [Account creation](/docs/user-guide/accounts/#account-creation)
+    - [Account type](/docs/user-guide/accounts/#account-type)
   - [Managing your accounts](/docs/user-guide/accounts/#managing-your-accounts)
   - [Shared access](/docs/user-guide/accounts/#shared-access)
 - [Transactions](/docs/user-guide/transactions/)
@@ -32,18 +33,25 @@ layout, where lists open full-screen and actions live in bottom sheets.
 - [Recurring Transactions](/docs/user-guide/recurring-transactions/)
   - [Creating a recurring transaction](/docs/user-guide/recurring-transactions/#creating-a-recurring-transaction)
   - [Posting or skipping a payment](/docs/user-guide/recurring-transactions/#posting-or-skipping-a-payment)
+  - [Ending a schedule](/docs/user-guide/recurring-transactions/#ending-a-schedule)
   - [Editing and deleting a schedule](/docs/user-guide/recurring-transactions/#editing-and-deleting-a-schedule)
 - [Search](/docs/user-guide/search/)
   - [Finding things](/docs/user-guide/search/#finding-things)
   - [Acting on a result](/docs/user-guide/search/#acting-on-a-result)
 - [Inbox](/docs/user-guide/inbox/)
   - [Scheduled transactions](/docs/user-guide/inbox/#scheduled-transactions)
+  - [Low balance](/docs/user-guide/inbox/#low-balance)
   - [Imported transactions](/docs/user-guide/inbox/#imported-transactions)
   - [Changes that weren't saved](/docs/user-guide/inbox/#changes-that-werent-saved)
   - [Sharing invites](/docs/user-guide/inbox/#sharing-invites)
+- [Notifications](/docs/user-guide/notifications/)
+  - [What to notify about](/docs/user-guide/notifications/#what-to-notify-about)
+  - [When notifications arrive](/docs/user-guide/notifications/#when-notifications-arrive)
+  - [Channels](/docs/user-guide/notifications/#channels)
+  - [Low balance warnings](/docs/user-guide/notifications/#low-balance-warnings)
 - [Classifications](/docs/user-guide/classifications/)
   - [Create a category, tag, or payee](/docs/user-guide/classifications/#create-a-category-tag-or-payee)
-  - [Budget tags and reporting tags](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
+  - [Tags and labels](/docs/user-guide/classifications/#tags-and-labels)
   - [Update or delete](/docs/user-guide/classifications/#update-or-delete)
   - [Merge duplicates](/docs/user-guide/classifications/#merge-duplicates)
   - [Archive or unarchive](/docs/user-guide/classifications/#archive-or-unarchive)
@@ -69,6 +77,9 @@ layout, where lists open full-screen and actions live in bottom sheets.
   - [Debts in your budget and plan](/docs/user-guide/debts/#debts-in-your-budget-and-plan)
   - [Debts in a shared budget](/docs/user-guide/debts/#debts-in-a-shared-budget)
 - [Reports](/docs/user-guide/reports/)
+  - [Choosing a period](/docs/user-guide/reports/#choosing-a-period)
+  - [Spending](/docs/user-guide/reports/#spending)
+  - [Cash flow](/docs/user-guide/reports/#cash-flow)
   - [Net worth](/docs/user-guide/reports/#net-worth)
   - [Report tabs](/docs/user-guide/reports/#report-tabs)
   - [Suggest a report](/docs/user-guide/reports/#suggest-a-report)
@@ -93,6 +104,8 @@ layout, where lists open full-screen and actions live in bottom sheets.
   - [App lock](/docs/user-guide/user-profile/#app-lock)
   - [API tokens](/docs/user-guide/user-profile/#api-tokens)
   - [Connected apps](/docs/user-guide/user-profile/#connected-apps)
+  - [Notifications](/docs/user-guide/user-profile/#notifications)
+  - [Delete my data](/docs/user-guide/user-profile/#delete-my-data)
 - [AI assistants (MCP)](/docs/user-guide/ai-assistants/)
   - [Claude (web, desktop and mobile)](/docs/user-guide/ai-assistants/#claude-web-desktop-and-mobile)
   - [Claude Code](/docs/user-guide/ai-assistants/#claude-code)
@@ -106,6 +119,7 @@ layout, where lists open full-screen and actions live in bottom sheets.
     - [Connecting SimpleFIN](/docs/user-guide/simplefin/#connecting-simplefin)
     - [Mapping bank accounts](/docs/user-guide/simplefin/#mapping-bank-accounts)
     - [Syncing](/docs/user-guide/simplefin/#syncing)
+    - [Bank bridges on your own server](/docs/user-guide/simplefin/#bank-bridges-on-your-own-server)
   - [Import rules](/docs/user-guide/import-rules/)
     - [Creating a rule](/docs/user-guide/import-rules/#creating-a-rule)
     - [AI rule suggestions](/docs/user-guide/import-rules/#ai-rule-suggestions)
@@ -187,28 +201,29 @@ Your shared budgets and connections are left alone.
 ## Getting started
 
 After your first sign-in, Econumo walks you through setup in a few short
-steps. The bar at the top shows where you are (*"Getting started · 2 of 5"*);
+steps. The bar at the top shows where you are (*"Getting started · 1 of 4"*);
 tap a step to jump to it.
 
-1. **Import** *(optional)* — **Bring in your history**: choose a CSV export
-   from your bank or another app, and Econumo creates accounts, categories and
-   transactions in one go (see [CSV Import](/docs/user-guide/csv-import-export/#importing-transactions-from-csv)).
-   No file? Press **I don't have one**.
-2. **Categories** — **What do you spend on?** Econumo suggests a starting list
+1. **Categories** — **What do you spend on?** Econumo suggests a starting list
    of expense and income categories. Remove what you don't need, rename them,
-   change their icons, or add your own.
-3. **Accounts** — **Where's your money right now?** Add your accounts with
+   change their icons, or add your own. Have an export from your bank or
+   another app? **Import a file** brings in your history instead. On an
+   iPhone or Android phone it isn't offered here: import later from **Settings → Import & export** (see
+   [Import and export](/docs/user-guide/csv-import-export/)).
+2. **Accounts** — **Where's your money right now?** Add your accounts with
    their current balances and currencies; no history is needed.
-4. **Budget & plan** — **Plan this month**: enter rough planned amounts for
+3. **Budget & plan** — **Plan this month**: enter rough planned amounts for
    your income and expenses. You can adjust them later.
-5. **Connect** — **Connect your accounts** so transactions come in on their
+4. **Connect** — **Connect your accounts** so transactions come in on their
    own: set up [Apple Wallet](/docs/user-guide/apple-wallet/) or
    [SimpleFIN](/docs/user-guide/simplefin/), or copy the [MCP address](/docs/user-guide/ai-assistants/) for an AI
    assistant such as Claude or ChatGPT.
 
-When your browser can install Econumo, an extra step offers to add it to your
-home screen (see
-[Installing Econumo as an app](/docs/user-guide/#installing-econumo-as-an-app)).
+On a phone that can show notifications, the wizard adds a **Notifications**
+step. It offers to install Econumo (see
+[Installing Econumo as an app](/docs/user-guide/#installing-econumo-as-an-app)),
+then to turn on the [daily reminder](/docs/user-guide/notifications/) for that
+phone.
 
 <ScreenshotSet>
 
@@ -238,7 +253,7 @@ groups:
 - **Finances** — [Accounts](/docs/user-guide/accounts/),
   [Shared access](/docs/user-guide/shared-access/), **Budgets & Plans**, and
   [Recurring transactions](/docs/user-guide/recurring-transactions/).
-- **Classification** — [Categories, Tags, Payees](/docs/user-guide/classifications/)
+- **Classification** — [Categories, Tags & labels, Payees](/docs/user-guide/classifications/)
   and [Currencies](/docs/user-guide/currencies/).
 - **Data** — the ways to [import data](/docs/user-guide/import-data/):
   **Import & export** for

@@ -131,9 +131,9 @@ Inside the sections you work with these entities:
 - **Categories** — your Econumo categories.
 - **Tags** — your budget [tags](/docs/user-guide/classifications/). These
   aggregate spending across categories (e.g. the whole _Italy 2026_ vacation).
-  Reporting tags are not budgeted; they get
-  [their own block](/docs/user-guide/budgets/#reporting-tags) at the foot of
-  the page.
+  [Labels](/docs/user-guide/classifications/#tags-and-labels) are not
+  budgeted; they get [their own block](/docs/user-guide/budgets/#labels) at the
+  foot of the page.
 - **Envelopes** — these group several categories into one limit (e.g. an
   envelope for _Food_ could contain _Groceries_, _Drinks_, and _Restaurants_).
   Both Income and Expenses can hold envelopes.
@@ -332,13 +332,15 @@ column (on a phone, open the row's sheet and press **Transactions**):
 
 </ScreenshotSet>
 
-#### Reporting tags
+<a id="reporting-tags"></a>
 
-Below the expenses — under the **Uncategorized** line — sits a separate
-**Reporting tags** block. It totals what you spent per
-[reporting tag](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
-in the month: people, pets, places. Expand the block by clicking its title,
-and expand a single tag to see the categories behind its total.
+#### Labels
+
+Below the expenses — under the **Uncategorized** line, when there is one —
+sits a separate **Labels** block. It totals what you spent per
+[label](/docs/user-guide/classifications/#tags-and-labels) in the month:
+people, pets, places. Expand the block by clicking its title, and expand a
+single label to see the categories behind its total.
 
 <ScreenshotSet>
 
@@ -346,7 +348,7 @@ and expand a single tag to see the categories behind its total.
 
 These rows show a **Spent** figure only — no **Budget**, no **Available** — and
 they sit outside the budget's totals. That is deliberate: a transaction can
-carry several reporting tags at once, so its full amount counts under each of
+carry several labels at once, so its full amount counts under each of
 them, and adding the block into the budget maths would count the same money
 twice. Use it to answer "what did the dog cost us this month?", not "how much
 is left to spend?".

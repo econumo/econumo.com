@@ -109,6 +109,7 @@ layout, where lists open full-screen and actions live in bottom sheets.
   - [Working offline](/docs/user-guide/#working-offline)
 - [Accounts](/docs/user-guide/accounts/)
   - [Account creation](/docs/user-guide/accounts/#account-creation)
+    - [Account type](/docs/user-guide/accounts/#account-type)
   - [Managing your accounts](/docs/user-guide/accounts/#managing-your-accounts)
   - [Shared access](/docs/user-guide/accounts/#shared-access)
 - [Transactions](/docs/user-guide/transactions/)
@@ -119,18 +120,25 @@ layout, where lists open full-screen and actions live in bottom sheets.
 - [Recurring Transactions](/docs/user-guide/recurring-transactions/)
   - [Creating a recurring transaction](/docs/user-guide/recurring-transactions/#creating-a-recurring-transaction)
   - [Posting or skipping a payment](/docs/user-guide/recurring-transactions/#posting-or-skipping-a-payment)
+  - [Ending a schedule](/docs/user-guide/recurring-transactions/#ending-a-schedule)
   - [Editing and deleting a schedule](/docs/user-guide/recurring-transactions/#editing-and-deleting-a-schedule)
 - [Search](/docs/user-guide/search/)
   - [Finding things](/docs/user-guide/search/#finding-things)
   - [Acting on a result](/docs/user-guide/search/#acting-on-a-result)
 - [Inbox](/docs/user-guide/inbox/)
   - [Scheduled transactions](/docs/user-guide/inbox/#scheduled-transactions)
+  - [Low balance](/docs/user-guide/inbox/#low-balance)
   - [Imported transactions](/docs/user-guide/inbox/#imported-transactions)
   - [Changes that weren't saved](/docs/user-guide/inbox/#changes-that-werent-saved)
   - [Sharing invites](/docs/user-guide/inbox/#sharing-invites)
+- [Notifications](/docs/user-guide/notifications/)
+  - [What to notify about](/docs/user-guide/notifications/#what-to-notify-about)
+  - [When notifications arrive](/docs/user-guide/notifications/#when-notifications-arrive)
+  - [Channels](/docs/user-guide/notifications/#channels)
+  - [Low balance warnings](/docs/user-guide/notifications/#low-balance-warnings)
 - [Classifications](/docs/user-guide/classifications/)
   - [Create a category, tag, or payee](/docs/user-guide/classifications/#create-a-category-tag-or-payee)
-  - [Budget tags and reporting tags](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
+  - [Tags and labels](/docs/user-guide/classifications/#tags-and-labels)
   - [Update or delete](/docs/user-guide/classifications/#update-or-delete)
   - [Merge duplicates](/docs/user-guide/classifications/#merge-duplicates)
   - [Archive or unarchive](/docs/user-guide/classifications/#archive-or-unarchive)
@@ -156,6 +164,9 @@ layout, where lists open full-screen and actions live in bottom sheets.
   - [Debts in your budget and plan](/docs/user-guide/debts/#debts-in-your-budget-and-plan)
   - [Debts in a shared budget](/docs/user-guide/debts/#debts-in-a-shared-budget)
 - [Reports](/docs/user-guide/reports/)
+  - [Choosing a period](/docs/user-guide/reports/#choosing-a-period)
+  - [Spending](/docs/user-guide/reports/#spending)
+  - [Cash flow](/docs/user-guide/reports/#cash-flow)
   - [Net worth](/docs/user-guide/reports/#net-worth)
   - [Report tabs](/docs/user-guide/reports/#report-tabs)
   - [Suggest a report](/docs/user-guide/reports/#suggest-a-report)
@@ -180,6 +191,8 @@ layout, where lists open full-screen and actions live in bottom sheets.
   - [App lock](/docs/user-guide/user-profile/#app-lock)
   - [API tokens](/docs/user-guide/user-profile/#api-tokens)
   - [Connected apps](/docs/user-guide/user-profile/#connected-apps)
+  - [Notifications](/docs/user-guide/user-profile/#notifications)
+  - [Delete my data](/docs/user-guide/user-profile/#delete-my-data)
 - [AI assistants (MCP)](/docs/user-guide/ai-assistants/)
   - [Claude (web, desktop and mobile)](/docs/user-guide/ai-assistants/#claude-web-desktop-and-mobile)
   - [Claude Code](/docs/user-guide/ai-assistants/#claude-code)
@@ -193,6 +206,7 @@ layout, where lists open full-screen and actions live in bottom sheets.
     - [Connecting SimpleFIN](/docs/user-guide/simplefin/#connecting-simplefin)
     - [Mapping bank accounts](/docs/user-guide/simplefin/#mapping-bank-accounts)
     - [Syncing](/docs/user-guide/simplefin/#syncing)
+    - [Bank bridges on your own server](/docs/user-guide/simplefin/#bank-bridges-on-your-own-server)
   - [Import rules](/docs/user-guide/import-rules/)
     - [Creating a rule](/docs/user-guide/import-rules/#creating-a-rule)
     - [AI rule suggestions](/docs/user-guide/import-rules/#ai-rule-suggestions)
@@ -274,28 +288,29 @@ Your shared budgets and connections are left alone.
 ## Getting started
 
 After your first sign-in, Econumo walks you through setup in a few short
-steps. The bar at the top shows where you are (*"Getting started · 2 of 5"*);
+steps. The bar at the top shows where you are (*"Getting started · 1 of 4"*);
 tap a step to jump to it.
 
-1. **Import** *(optional)* — **Bring in your history**: choose a CSV export
-   from your bank or another app, and Econumo creates accounts, categories and
-   transactions in one go (see [CSV Import](/docs/user-guide/csv-import-export/#importing-transactions-from-csv)).
-   No file? Press **I don't have one**.
-2. **Categories** — **What do you spend on?** Econumo suggests a starting list
+1. **Categories** — **What do you spend on?** Econumo suggests a starting list
    of expense and income categories. Remove what you don't need, rename them,
-   change their icons, or add your own.
-3. **Accounts** — **Where's your money right now?** Add your accounts with
+   change their icons, or add your own. Have an export from your bank or
+   another app? **Import a file** brings in your history instead. On an
+   iPhone or Android phone it isn't offered here: import later from **Settings → Import & export** (see
+   [Import and export](/docs/user-guide/csv-import-export/)).
+2. **Accounts** — **Where's your money right now?** Add your accounts with
    their current balances and currencies; no history is needed.
-4. **Budget & plan** — **Plan this month**: enter rough planned amounts for
+3. **Budget & plan** — **Plan this month**: enter rough planned amounts for
    your income and expenses. You can adjust them later.
-5. **Connect** — **Connect your accounts** so transactions come in on their
+4. **Connect** — **Connect your accounts** so transactions come in on their
    own: set up [Apple Wallet](/docs/user-guide/apple-wallet/) or
    [SimpleFIN](/docs/user-guide/simplefin/), or copy the [MCP address](/docs/user-guide/ai-assistants/) for an AI
    assistant such as Claude or ChatGPT.
 
-When your browser can install Econumo, an extra step offers to add it to your
-home screen (see
-[Installing Econumo as an app](/docs/user-guide/#installing-econumo-as-an-app)).
+On a phone that can show notifications, the wizard adds a **Notifications**
+step. It offers to install Econumo (see
+[Installing Econumo as an app](/docs/user-guide/#installing-econumo-as-an-app)),
+then to turn on the [daily reminder](/docs/user-guide/notifications/) for that
+phone.
 
 <ScreenshotSet>
 
@@ -325,7 +340,7 @@ groups:
 - **Finances** — [Accounts](/docs/user-guide/accounts/),
   [Shared access](/docs/user-guide/shared-access/), **Budgets & Plans**, and
   [Recurring transactions](/docs/user-guide/recurring-transactions/).
-- **Classification** — [Categories, Tags, Payees](/docs/user-guide/classifications/)
+- **Classification** — [Categories, Tags & labels, Payees](/docs/user-guide/classifications/)
   and [Currencies](/docs/user-guide/currencies/).
 - **Data** — the ways to [import data](/docs/user-guide/import-data/):
   **Import & export** for
@@ -397,6 +412,7 @@ sidebar and the mobile home screen.
 ## In this section
 
 - [Account creation](/docs/user-guide/accounts/#account-creation)
+    - [Account type](/docs/user-guide/accounts/#account-type)
 - [Managing your accounts](/docs/user-guide/accounts/#managing-your-accounts)
     - [Organize accounts in folders](/docs/user-guide/accounts/#organize-accounts-in-folders)
     - [Editing an account](/docs/user-guide/accounts/#editing-an-account)
@@ -407,7 +423,8 @@ sidebar and the mobile home screen.
 ## Account creation
 
 Open **Settings → Accounts** and press the **+** button on the folder you want
-the account in. Specify the account name, current balance, currency, and icon.
+the account in. Specify the account name, current balance, currency, type and
+icon.
 The balance field comes with the same built-in calculator (`+`, `−`, `×`, `÷`,
 `=`) as the [transaction dialog](/docs/user-guide/transactions/#adding-expenses).
 
@@ -418,6 +435,26 @@ The balance field comes with the same built-in calculator (`+`, `−`, `×`, `÷
 **Note**
 The starting balance is recorded as a regular transaction dated the day you
 created the account, so your history starts consistent from day one.
+
+### Account type
+
+The **Type** field is optional. It tells Econumo how far the balance may go
+before a payment is a problem, so it can
+[warn you about a low balance](/docs/user-guide/notifications/) ahead of time:
+
+| Type | Extra field | You're warned when upcoming payments would leave the balance |
+|---|---|---|
+| **Not set** | — | below 0 |
+| **Checking** | **Overdraft limit** (optional) | below 0, or below your overdraft when you set one |
+| **Savings** | — | below 0 |
+| **Credit card** | **Credit limit** (optional) | beyond your credit limit. Without a limit there are no warnings |
+
+<ScreenshotSet>
+
+</ScreenshotSet>
+
+With a credit or overdraft limit set, the account shows how much of it is left
+(for example *$1,200 left*) or how far you are over it.
 
 ---
 
@@ -460,7 +497,7 @@ open its details.
 
 </ScreenshotSet>
 
-Editing lets you change the name, balance, currency, and icon. You can also
+Editing lets you change the name, balance, currency, type and icon. You can also
 open the same dialog from the account page itself via the **Configure** button.
 
 <ScreenshotSet>
@@ -623,21 +660,21 @@ accounts, the currency field in the account, budget, envelope and profile
 forms, a budget's **Accounts** and **Savings accounts** lists, and **Merge
 into…**.
 
-**Tags**
+**Tag & labels**
 
-Tags group spending across categories. The **Tags** row lists both kinds side
-by side, and they behave differently when you tap them:
+Tags and labels group spending across categories. The **Tag & labels** row
+lists both side by side, and they behave differently when you tap them:
 
-- **Budget tags**, marked with `#`, are for a project or an event — in the
+- **Tags**, marked with `#`, are for a project or an event — in the
   screenshots, the family tags its Italy vacation expenses with `Italy 2026`.
   A transaction takes only one, so picking a second replaces the first.
-- **Reporting tags** track who or what the money went on — a kid, a pet, a
-  second home. Toggle as many as apply.
+- **Labels** track who or what the money went on — a kid, a pet, a second
+  home. Toggle as many as apply.
 
-Press the `+` button to create a new tag without leaving the dialog (3–64
-characters); see
-[Budget tags and reporting tags](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
-for the difference in full.
+Press the `+` button to create a new tag or label without leaving the dialog
+(3–64 characters); see
+[Tags and labels](/docs/user-guide/classifications/#tags-and-labels) for the
+difference in full.
 
 **Notes**
 
@@ -760,6 +797,7 @@ following date.
 
 - [Creating a recurring transaction](/docs/user-guide/recurring-transactions/#creating-a-recurring-transaction)
 - [Posting or skipping a payment](/docs/user-guide/recurring-transactions/#posting-or-skipping-a-payment)
+- [Ending a schedule](/docs/user-guide/recurring-transactions/#ending-a-schedule)
 - [Editing and deleting a schedule](/docs/user-guide/recurring-transactions/#editing-and-deleting-a-schedule)
 
 ---
@@ -769,17 +807,24 @@ following date.
 Open **Settings → Recurring transactions** and press **Add transaction** (on
 mobile, the **+** button in the header). The dialog is the same one you use for
 [ordinary transactions](/docs/user-guide/transactions/#adding-transactions),
-with one extra field:
+with two extra fields:
 
 - **Type** — **Expense**, **Income**, or **Transfer**, chosen with the tabs at
   the top.
 - **Date** — in the top-right corner. This is the date of the *next* payment;
   every following one is calculated from it.
 - **Account**, **Amount** (with the same built-in calculator), **Category**,
-  **Recipient** (**Sender** on an income schedule), **Tags**, and **Notes** —
-  exactly as in a normal transaction.
+  **Recipient** (**Sender** on an income schedule), **Tag & labels**, and
+  **Notes** — exactly as in a normal transaction.
 - **Repeats** — how often the payment comes back: **Weekly**, **Every 2
-  weeks**, **Monthly**, **Every 3 months**, or **Yearly**.
+  weeks**, **Monthly**, **Every 2 months**, **Every 3 months**, or **Yearly**.
+- **Ends on** — optional. Leave it at **Never** for a payment that repeats
+  for good, or pick the date of the last payment, such as a loan's final
+  instalment. A payment due on that date still counts.
+
+<ScreenshotSet>
+
+</ScreenshotSet>
 
 The list groups your schedules by account, showing the category and interval,
 your notes and recipient, the amount, and the date the next payment falls due.
@@ -835,6 +880,25 @@ details** with **POST** and **Skip**, without going to the account first.
 
 ---
 
+## Ending a schedule
+
+A schedule ends in one of two ways:
+
+- **By its end date.** Once you post or skip the last payment on or before
+  the **Ends on** date, the schedule is complete.
+- **By hand.** Choose **Complete** in the schedule's three-dots menu in
+  **Settings → Recurring transactions** (on mobile, tap the row). Econumo
+  asks to confirm: no more payments will be expected, and transactions
+  already posted stay.
+
+A completed schedule no longer shows up on the account page, in the Inbox or
+in your budget's upcoming payments. It moves to a collapsed **Completed**
+group in **Settings → Recurring transactions**, where you can
+still edit it, or choose **Uncomplete** to bring it back if you completed it
+by mistake.
+
+---
+
 ## Editing and deleting a schedule
 
 Use the three-dots menu next to a schedule — on mobile, tap the row — and
@@ -854,7 +918,7 @@ URL: https://econumo.com/docs/user-guide/search/
 # Search
 
 One search box finds anything in Econumo: accounts, categories, payees, tags,
-reporting tags and transactions. Open it from anywhere with **Ctrl+K**
+labels and transactions. Open it from anywhere with **Ctrl+K**
 (**⌘K** on a Mac), or with the magnifying-glass button at the top of the
 sidebar (on mobile, at the top of the home screen).
 
@@ -874,7 +938,7 @@ Before you type, the search lists your most recent transactions, newest first:
 ## Finding things
 
 Start typing and the results group by kind — **Accounts**, **Categories**,
-**Payees**, **Tags**, **Labels** (reporting tags), **Recurring** and
+**Payees**, **Tags**, **Labels**, **Recurring** and
 **Transactions** — with the best matches first.
 
 You don't have to spell things exactly: missing letters are forgiven, so
@@ -937,6 +1001,7 @@ screen); its badge shows how many things are waiting.
 ## In this section
 
 - [Scheduled transactions](/docs/user-guide/inbox/#scheduled-transactions)
+- [Low balance](/docs/user-guide/inbox/#low-balance)
 - [Imported transactions](/docs/user-guide/inbox/#imported-transactions)
 - [Changes that weren't saved](/docs/user-guide/inbox/#changes-that-werent-saved)
 - [Sharing invites](/docs/user-guide/inbox/#sharing-invites)
@@ -960,6 +1025,17 @@ Select a row to open its **Transaction details**, then:
   recording anything.
 
 Either way the schedule moves on to its next date.
+
+---
+
+## Low balance
+
+When an account can't cover a payment due in the next three days, a warning
+appears under **Low balance**: the account, the payment and when it is due,
+and how much to add to cover it (*"Add $120.00 to cover it"*). Adding money to
+the account clears the warning; **Dismiss** hides it. See
+[Notifications](/docs/user-guide/notifications/) to get these warnings as push
+notifications too, or to stop showing them in the Inbox.
 
 ---
 
@@ -1003,6 +1079,97 @@ for the details.
 
 ---
 
+# Notifications
+
+URL: https://econumo.com/docs/user-guide/notifications/
+
+# Notifications
+
+Econumo can tell you about two things without you opening the app:
+
+- **Low balance**: an account can't cover a payment due in the next three
+  days, either a [recurring payment](/docs/user-guide/recurring-transactions/)
+  or a transaction you entered in advance.
+- **Daily reminder**: on a day with no new transactions, a nudge to log what
+  you spent.
+
+Set them up in **Settings → Personal settings → Notifications**.
+
+<ScreenshotSet>
+
+</ScreenshotSet>
+
+## In this section
+
+- [What to notify about](/docs/user-guide/notifications/#what-to-notify-about)
+- [When notifications arrive](/docs/user-guide/notifications/#when-notifications-arrive)
+- [Channels](/docs/user-guide/notifications/#channels)
+- [Low balance warnings](/docs/user-guide/notifications/#low-balance-warnings)
+
+---
+
+## What to notify about
+
+Under **What to notify about**, turn on what you want:
+
+- **Low balance** — *"An account can't cover an upcoming payment"*.
+- **Daily reminder** — *"Only on days with no new transactions"*. Choose the
+  hour in **Remind me after**. If you've already added a transaction that day,
+  no reminder comes. The reminder pauses while your account is read-only, or
+  until you have an account you can add transactions to.
+
+---
+
+## When notifications arrive
+
+**Send notifications between** sets the hours notifications may arrive, with a
+**Start time** and an **End time** in your own time zone (9 AM to 10 PM unless
+you change it). A warning that comes up at night waits for the morning.
+
+---
+
+## Channels
+
+Under **Channels**, choose where notifications go. You can use several at
+once.
+
+- **Inbox** — notifications appear in your [Inbox](/docs/user-guide/inbox/).
+  It is on unless you turn it off; turning it off only hides them from the
+  Inbox, and the other channels still get them.
+- **Push notifications** — notifications on this device, from the browser or
+  from Econumo installed on your phone or computer. Open the row and choose
+  **Turn on** for the device you are using. Push is per device: turn it on on
+  each device you want notified. The same sheet lists your other devices,
+  where you can remove one you no longer use.
+
+A connected channel offers **Send test**, so you can check that notifications
+reach you.
+
+**Note**
+Push notifications need a browser that can show them. On an iPhone or iPad,
+[add Econumo to your Home Screen](/docs/user-guide/#installing-econumo-as-an-app) first.
+If you blocked notifications for Econumo in the browser, allow them in the
+browser's settings, then try again.
+
+---
+
+## Low balance warnings
+
+A low balance warning names the account, the payment and its date, and how
+much to add to cover it. How low is too low depends on the
+[account's type](/docs/user-guide/accounts/#account-type): below zero for most
+accounts, or beyond the overdraft or credit limit you set.
+
+Each warning comes once. Posting the payment doesn't send it again, and adding
+money to the account clears it. In the Inbox, warnings collect under **Low
+balance**, where you can **Dismiss** one.
+
+On a [shared account](/docs/user-guide/shared-access/), everyone who can add
+transactions to it is warned, each on their own settings. People with
+read-only access, and anyone who keeps the account in a hidden folder, are not.
+
+---
+
 # Classifications
 
 URL: https://econumo.com/docs/user-guide/classifications/
@@ -1010,7 +1177,7 @@ URL: https://econumo.com/docs/user-guide/classifications/
 # Classifications
 
 This section introduces the basics of 'Classifications' in Econumo, including
-**Categories**, **Tags**, and **Payees**. All three entities share similar
+**Categories**, **Tags and labels**, and **Payees**. They share similar
 functionality:
 
 - Create a new item.
@@ -1019,14 +1186,15 @@ functionality:
 - Archive or unarchive any item.
 
 **Categories** answer "what kind of spending is this?" — they're optional on a
-transaction, but picking one is what makes a budget useful. **Tags** cut
-across categories to group related spending (a trip, a renovation, the dog).
+transaction, but picking one is what makes a budget useful. **Tags** and
+**labels** cut across categories to group related spending (a trip, a
+renovation, the dog).
 **Payees** record who you paid or who paid you.
 
 ## In this section
 
 - [Create a category, tag, or payee](/docs/user-guide/classifications/#create-a-category-tag-or-payee)
-- [Budget tags and reporting tags](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
+- [Tags and labels](/docs/user-guide/classifications/#tags-and-labels)
 - [Update or delete](/docs/user-guide/classifications/#update-or-delete)
 - [Merge duplicates](/docs/user-guide/classifications/#merge-duplicates)
 - [Archive or unarchive](/docs/user-guide/classifications/#archive-or-unarchive)
@@ -1036,8 +1204,8 @@ across categories to group related spending (a trip, a renovation, the dog).
 
 ## Create a category, tag, or payee
 
-To create a new item, go to **Settings → Categories / Tags / Payees** and press
-**Create category** / **Create tag** / **Create payee** (on mobile, the **+**
+To create a new item, go to **Settings → Categories / Tags & labels / Payees**
+and press **Create category** / **Create tag or label** / **Create payee** (on mobile, the **+**
 button in the header). Expense and income categories are listed separately:
 
 <ScreenshotSet>
@@ -1048,8 +1216,8 @@ You will need to fill out a few fields, such as:
 
 - **Type** (income/expense) — only for categories
 - **Icon** — only for categories
-- **Kind** (reporting/budget) — only for tags, see
-  [below](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
+- **Label** or **Tag** — only on the Tags & labels screen, see
+  [below](/docs/user-guide/classifications/#tags-and-labels)
 - **Name** (3–64 characters)
 
 <ScreenshotSet>
@@ -1069,28 +1237,31 @@ to Settings required.
 
 ---
 
-## Budget tags and reporting tags
+<a id="budget-tags-and-reporting-tags"></a>
 
-Tags come in two kinds, and the **New tag** dialog asks which one you are
-making before anything else:
+## Tags and labels
 
-- **Budget tag** — *"Plan a project or event. Only one tag per transaction."*
-  A vacation, a wedding, a renovation. Because a transaction can carry only
-  one, its spending adds up cleanly, so a budget tag gets a row in your
-  [budget](/docs/user-guide/budgets/) with a limit of its own. Budget tags are
-  marked with `#`.
-- **Reporting tag** — *"Analyse what the money went on. Several tags per
-  transaction allowed."* A kid, a dog, a second home. A transaction can carry
-  as many as you like, so the totals deliberately overlap and take no part in
-  the budget maths. Reporting tags show up in their own
-  [Reporting tags block](/docs/user-guide/budgets/#reporting-tags) at the foot
-  of the budget page.
+**Settings → Tags & labels** holds two kinds of marker, and the dialog that
+**Create tag or label** opens asks which one you are making before anything
+else:
+
+- **Tag** — *"Plan a project or event. Only one tag per transaction."* A
+  vacation, a wedding, a renovation. Because a transaction can carry only one,
+  its spending adds up cleanly, so a tag gets a row in your
+  [budget](/docs/user-guide/budgets/) with a limit of its own. Tags are marked
+  with `#`.
+- **Label** — *"Analyse what the money went on. Several labels per transaction
+  allowed."* A kid, a dog, a second home. A transaction can carry as many as
+  you like, so the totals deliberately overlap and take no part in the budget
+  maths. Labels show up in their own
+  [Labels block](/docs/user-guide/budgets/#labels) at the foot of the budget
+  page.
 
 <ScreenshotSet>
 
 </ScreenshotSet>
 
-The Tags screen keeps the two apart in **BUDGET TAGS** and **REPORTING TAGS**
+The Tags & labels screen keeps the two apart in **TAGS** and **LABELS**
 sections:
 
 <ScreenshotSet>
@@ -1098,8 +1269,8 @@ sections:
 </ScreenshotSet>
 
 **Note**
-A tag's kind is fixed when you create it and cannot be changed afterwards. If
-you picked the wrong one, create the tag you meant and
+Whether an item is a tag or a label is fixed when you create it and cannot be
+changed afterwards. If you picked the wrong one, create the one you meant and
 [merge](/docs/user-guide/classifications/#merge-duplicates) the other into it.
 
 ---
@@ -1127,7 +1298,7 @@ Long-lived data collects duplicates: a "Groceries" and a "Food", two spellings
 of the same shop. **Merge into…** in the same three-dots menu folds one into
 another instead of deleting it and losing the history.
 
-1. Open **Settings → Categories** (or **Tags**, or **Payees**).
+1. Open **Settings → Categories** (or **Tags & labels**, or **Payees**).
 2. Choose **Merge into…** in the duplicate's menu. On a phone the same dialog
    arrives as a bottom sheet.
 3. Pick the survivor from the list, or find it with the **Search** box. The
@@ -1310,9 +1481,9 @@ Inside the sections you work with these entities:
 - **Categories** — your Econumo categories.
 - **Tags** — your budget [tags](/docs/user-guide/classifications/). These
   aggregate spending across categories (e.g. the whole _Italy 2026_ vacation).
-  Reporting tags are not budgeted; they get
-  [their own block](/docs/user-guide/budgets/#reporting-tags) at the foot of
-  the page.
+  [Labels](/docs/user-guide/classifications/#tags-and-labels) are not
+  budgeted; they get [their own block](/docs/user-guide/budgets/#labels) at the
+  foot of the page.
 - **Envelopes** — these group several categories into one limit (e.g. an
   envelope for _Food_ could contain _Groceries_, _Drinks_, and _Restaurants_).
   Both Income and Expenses can hold envelopes.
@@ -1511,13 +1682,15 @@ column (on a phone, open the row's sheet and press **Transactions**):
 
 </ScreenshotSet>
 
-#### Reporting tags
+<a id="reporting-tags"></a>
 
-Below the expenses — under the **Uncategorized** line — sits a separate
-**Reporting tags** block. It totals what you spent per
-[reporting tag](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
-in the month: people, pets, places. Expand the block by clicking its title,
-and expand a single tag to see the categories behind its total.
+#### Labels
+
+Below the expenses — under the **Uncategorized** line, when there is one —
+sits a separate **Labels** block. It totals what you spent per
+[label](/docs/user-guide/classifications/#tags-and-labels) in the month:
+people, pets, places. Expand the block by clicking its title, and expand a
+single label to see the categories behind its total.
 
 <ScreenshotSet>
 
@@ -1525,7 +1698,7 @@ and expand a single tag to see the categories behind its total.
 
 These rows show a **Spent** figure only — no **Budget**, no **Available** — and
 they sit outside the budget's totals. That is deliberate: a transaction can
-carry several reporting tags at once, so its full amount counts under each of
+carry several labels at once, so its full amount counts under each of
 them, and adding the block into the budget maths would count the same money
 twice. Use it to answer "what did the dog cost us this month?", not "how much
 is left to spend?".
@@ -1928,11 +2101,15 @@ Reports answer bigger questions than a single month's budget. Open them with
 the chart icon at the bottom of the sidebar, next to the sync button (on
 mobile, at the bottom of the home screen).
 
-The first screen is a list of reports to choose from. The picker in its
-top-right corner sets the **scope**: **My accounts**, or one of your budgets —
-a shared budget covers everyone taking part in it. Each report card previews
-its answer; **Net worth** shows today's total and how much it changed this
-year.
+The first screen lists the reports, each as the question it answers, with a
+preview of the answer:
+
+- **Spending**: *"What do I spend money on, and how is it changing?"*
+- **Cash flow**: *"Do I earn more than I spend?"*
+- **Net worth**: *"Am I getting richer or poorer?"*
+
+Reports cover the accounts you own, including the ones you share with others.
+Accounts other people share with you are left out.
 
 <ScreenshotSet>
 
@@ -1940,52 +2117,104 @@ year.
 
 ## In this section
 
+- [Choosing a period](/docs/user-guide/reports/#choosing-a-period)
+- [Spending](/docs/user-guide/reports/#spending)
+- [Cash flow](/docs/user-guide/reports/#cash-flow)
 - [Net worth](/docs/user-guide/reports/#net-worth)
 - [Report tabs](/docs/user-guide/reports/#report-tabs)
 - [Suggest a report](/docs/user-guide/reports/#suggest-a-report)
 
 ---
 
-## Net worth
+## Choosing a period
 
-**Net worth** answers *"Am I getting richer or poorer?"*. It draws one line
-for the total of your accounts over time, with the change for the period
-underneath. Pick the period with **1y**, **3y** or **All** — **All** starts
-at your first transaction.
+Every report opens on **This year**. The period button under the headline
+switches to **Last 12 months**, **Last 3 years**, **All time**, or a
+**Custom** range. The headline figures and the table underneath follow the
+period you pick.
+
+---
+
+## Spending
+
+**Spending** shows where the money goes. The headline is what you spent in
+the period, with the monthly average. Below it:
+
+- **Expenses** switches to **Income**, to see where the money came from
+  instead.
+- **Category** picks how to group the totals: by **Category**, **Payee** or
+  **Tag**.
+- **Labels** narrows the report to transactions with the
+  [labels](/docs/user-guide/classifications/#tags-and-labels) you pick.
+- **Breakdown** shows the largest groups and their share of the total, with
+  the rest under **Everything else**. **Trend** shows how each group changed
+  over time. **Compare years** puts years side by side; when the current year
+  isn't over, both years cover the same months, so they compare like for like.
+
+The **Details** table lists every group with its total, the change against the
+earlier period of the same length, and the monthly average. When there isn't
+enough history before the period, the report says so instead of comparing.
 
 <ScreenshotSet>
 
 </ScreenshotSet>
 
-The table under the chart shows where the change came from, with **Start**,
-**Now** and **Change** columns:
+---
 
-- For **My accounts**, one row per account folder; open a folder to see its
-  accounts.
-- For a budget, one row per person taking part in it. Open a row to see that
-  person's savings accounts by name, plus one **Everyday accounts** total for
-  the rest. Another person's accounts that aren't shared with you are never
-  listed one by one — only their total.
+## Cash flow
 
-Select an account row to list its transactions.
+**Cash flow** answers whether you are saving. The headline is how much you
+saved in the period and what share of your income that is, with the income and
+spending totals beside it.
+
+- **Bars** shows income, spending and net saved for each **Month**,
+  **Quarter** or **Year**. A period that isn't over yet is marked with `*`
+  (to date).
+- **Flow** shows the whole period at once: where the income came from and
+  where it went. It isn't available on phones.
+
+The **Details** table has one row per period, with **Income**, **Spent**,
+**Saved**, and on wider screens the money **Transferred in** and
+**Transferred out**.
+
+<ScreenshotSet>
+
+</ScreenshotSet>
+
+---
+
+## Net worth
+
+**Net worth** draws one line for the total of your accounts over time, with
+the change for the period underneath.
+
+<ScreenshotSet>
+
+</ScreenshotSet>
+
+The **Details** table under the chart shows where the change came from, with
+**Now** and **Change** columns (and **Start** on wider screens) and one row per
+account folder. Open
+a folder to see its accounts.
 
 To look at a shorter stretch, **drag across the chart**. The figures follow
-your selection, which replaces the period buttons, and a **Transactions**
-button lists what happened in that range.
+your selection, and a **Transactions** button lists what happened in that
+range.
 
 **Note**
-Deleted accounts are left out of the report completely, including their
-history.
+Deleted accounts are left out of the Net worth report completely, including
+their history.
 
 ---
 
 ## Report tabs
 
 Reports open in tabs at the top of the page, so you can keep several open side
-by side — for example, net worth for your own accounts in one tab and for the
-family budget in another. **+** opens a new tab with the report list. A tab's
-menu can rename, duplicate or close it. Tabs are remembered on the device you
-use.
+by side, for example Spending in one tab and Net worth in another. **+**
+opens the report list in a new tab. On a computer each tab has its own close
+button; on a phone, touch and hold a tab for **Rename**, **Duplicate** and
+**Close**.
+Tabs are remembered on the device you use.
 
 ---
 
@@ -2316,6 +2545,7 @@ This section provides an overview of user profiles in Econumo.
   - [How to change your password](/docs/user-guide/user-profile/#how-to-change-your-password)
   - [How to change your default currency](/docs/user-guide/user-profile/#how-to-change-your-default-currency)
   - [How to change the interface language](/docs/user-guide/user-profile/#how-to-change-the-interface-language)
+  - [How to change the number format](/docs/user-guide/user-profile/#how-to-change-the-number-format)
   - [How to switch to dark mode](/docs/user-guide/user-profile/#how-to-switch-to-dark-mode)
 - [Usage statistics and AI features](/docs/user-guide/user-profile/#usage-statistics-and-ai-features)
 - [Sign-in methods](/docs/user-guide/user-profile/#sign-in-methods)
@@ -2323,6 +2553,8 @@ This section provides an overview of user profiles in Econumo.
 - [App lock](/docs/user-guide/user-profile/#app-lock)
 - [API tokens](/docs/user-guide/user-profile/#api-tokens)
 - [Connected apps](/docs/user-guide/user-profile/#connected-apps)
+- [Notifications](/docs/user-guide/user-profile/#notifications)
+- [Delete my data](/docs/user-guide/user-profile/#delete-my-data)
 
 ---
 ## Accessing your user profile
@@ -2398,9 +2630,17 @@ before you have an account.
 
 </ScreenshotSet>
 
+### How to change the number format
+
+**Number format**, under **Language**, sets how amounts are written: the
+thousands separator, the decimal mark, and where the currency symbol goes.
+The row shows a sample, such as *$1,234.56*. Open it and pick your country
+or language; each choice shows how *1234.56* will look, for example
+*1.234,56 $* for Germany. Amounts everywhere in the app follow it.
+
 ### How to switch to dark mode
 
-**Theme**, under **Language**, switches Econumo between **Light** and **Dark**.
+**Theme**, under **Number format**, switches Econumo between **Light** and **Dark**.
 **System** follows your device's appearance. The theme applies only to the
 device you set it on.
 
@@ -2411,18 +2651,19 @@ device you set it on.
 ---
 ## Usage statistics and AI features
 
-The last two Preferences each open a dialog with a single switch:
+**Usage statistics** and **AI features** each open a dialog:
 
 - **Usage statistics** → **Help improve Econumo**. Usage statistics show us
   which features are most popular and what to improve. Switching it off stops
   Econumo from sending in-app usage events right away, and the setting follows
   your account across devices.
-- **AI features** → **Use AI features**. AI helps keep your finances organized
-  — for example with [rule suggestions](/docs/user-guide/import-rules/#ai-rule-suggestions)
-  for imported transactions. This preference appears only when your Econumo
-  server has AI set up, and it is on by default. Turning it off stops
-  everything that would send your data to the AI and removes your open
-  suggestions.
+- **AI features** → **Use AI features**, with a switch for each feature
+  under it: **Auto-categorize**, **Suggest rules** (see
+  [rule suggestions](/docs/user-guide/import-rules/#ai-rule-suggestions)),
+  **Suggest icons** and **Analyze import files**. This preference appears only
+  when your Econumo server has AI set up, and it is on by default. Turning
+  **Use AI features** off stops everything that would send your data to the
+  AI and removes your open suggestions.
 
 <ScreenshotSet>
 
@@ -2556,6 +2797,48 @@ away.
 
 To connect Claude, Claude Code or Codex step by step, see
 [AI assistants (MCP)](/docs/user-guide/ai-assistants/).
+
+---
+## Notifications
+
+**Notifications**, the last row of Preferences, sets up low balance warnings
+and the daily reminder, and where they reach you: the Inbox or push
+notifications. See [Notifications](/docs/user-guide/notifications/).
+
+---
+## Delete my data
+
+**Danger zone → Delete my data** deletes your accounts with their
+transactions, your budgets, categories, payees, tags and settings.
+
+<ScreenshotSet>
+
+</ScreenshotSet>
+
+1. Read **What will be deleted**. People you share with lose access to the
+   accounts and budgets you shared with them, but keep their own data:
+   transactions you entered in their accounts stay, and transfers with your
+   accounts become corrections.
+2. Enter your password, if you sign in with one, and press **Send
+   confirmation code**.
+3. Enter the code from the email and press **Continue**.
+4. Download your transactions with **Download my transactions**. If the
+   download fails, you can choose **Continue without the file**.
+5. Press **Schedule deletion**.
+
+You are then signed out everywhere and your data is scheduled for deletion.
+Signing in again before it is deleted cancels the deletion.
+
+**Note**
+The people you share with keep seeing what you shared until your data is
+actually deleted. To stop sharing sooner, remove the connection in
+[Shared access](/docs/user-guide/shared-access/) before you start.
+
+**Automatic deletion after inactivity**, at the top of the same page, shows
+how long your account can go unused before Econumo deletes it, and lets you
+pick a different period where your server offers one. Econumo emails you
+before deleting an inactive account, signing in keeps your data, and your
+account is also kept while someone you share with keeps using Econumo.
 
 ---
 
@@ -3070,6 +3353,7 @@ and you use it at your own risk.
 - [Syncing](/docs/user-guide/simplefin/#syncing)
 - [Using SimpleFIN on another device](/docs/user-guide/simplefin/#using-simplefin-on-another-device)
 - [Disconnecting](/docs/user-guide/simplefin/#disconnecting)
+- [Bank bridges on your own server](/docs/user-guide/simplefin/#bank-bridges-on-your-own-server)
 
 ---
 
@@ -3175,6 +3459,29 @@ Econumo; transactions imported earlier stay where they are.
 
 ---
 
+## Bank bridges on your own server
+
+On a self-hosted Econumo, the person who runs the server can add **bridges**:
+small services that connect banks SimpleFIN doesn't cover. Each bridge gets its
+own row in **Settings**, under **Data** next to SimpleFIN, named after the bank
+or service.
+
+A bridge works like SimpleFIN. Open its row, paste the **Setup token** you got
+from whoever runs the bridge, choose a passphrase, and press **Connect**. Then
+map its accounts, **Sync now**, and see **Import history**, as described
+above. **Disconnect** removes the connection; transactions imported earlier
+stay.
+
+Some bridges also send purchases your bank shows but hasn't booked yet. They
+appear on the mapped account under **Pending at bank**, are never counted in
+the balance, and are replaced by the real transaction once the bank books it.
+Each bridge's page has a **Show pending transactions** switch, on by default.
+
+Running the server yourself? See
+[Import bridges](/docs/self-hosting/import-bridges/) in the self-hosting guide.
+
+---
+
 # Import rules
 
 URL: https://econumo.com/docs/user-guide/import-rules/
@@ -3212,8 +3519,8 @@ Open **Settings → Import rules** and press **Add rule**.
    _STARBUCKS_. The **Aa** button makes the match case-sensitive.
 2. Under **Then**, choose what happens:
    - **Classify** — set a **Category** (pick **Expense** or **Income**: only
-     transactions of that type get it), a **Payee**, and tags — a budget tag
-     and any reporting tags.
+     transactions of that type get it), a **Payee**, a **Tag** and any
+     **Labels**.
    - **Skip** — matching transactions are not imported at all.
 3. Press **Save**.
 
@@ -3222,7 +3529,7 @@ Open **Settings → Import rules** and press **Add rule**.
 ## Rules from your corrections
 
 You don't have to write every rule by hand. When you change the category,
-payee, tag or reporting tags of an imported transaction, Econumo offers to
+payee, tag or labels of an imported transaction, Econumo offers to
 **Create an import rule** for similar imports, with the match text filled in.
 It can also apply the new rule to the other imported transactions it would
 change.

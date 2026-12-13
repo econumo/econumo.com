@@ -3,7 +3,7 @@ URL: https://econumo.com/docs/user-guide/search/
 # Search
 
 One search box finds anything in Econumo: accounts, categories, payees, tags,
-reporting tags and transactions. Open it from anywhere with **Ctrl+K**
+labels and transactions. Open it from anywhere with **Ctrl+K**
 (**⌘K** on a Mac), or with the magnifying-glass button at the top of the
 sidebar (on mobile, at the top of the home screen).
 
@@ -23,7 +23,7 @@ Before you type, the search lists your most recent transactions, newest first:
 ## Finding things
 
 Start typing and the results group by kind — **Accounts**, **Categories**,
-**Payees**, **Tags**, **Labels** (reporting tags), **Recurring** and
+**Payees**, **Tags**, **Labels**, **Recurring** and
 **Transactions** — with the best matches first.
 
 You don't have to spell things exactly: missing letters are forgiven, so

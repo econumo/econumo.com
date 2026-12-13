@@ -33,8 +33,8 @@ Open **Settings → Import rules** and press **Add rule**.
    _STARBUCKS_. The **Aa** button makes the match case-sensitive.
 2. Under **Then**, choose what happens:
    - **Classify** — set a **Category** (pick **Expense** or **Income**: only
-     transactions of that type get it), a **Payee**, and tags — a budget tag
-     and any reporting tags.
+     transactions of that type get it), a **Payee**, a **Tag** and any
+     **Labels**.
    - **Skip** — matching transactions are not imported at all.
 3. Press **Save**.
 
@@ -43,7 +43,7 @@ Open **Settings → Import rules** and press **Add rule**.
 ## Rules from your corrections
 
 You don't have to write every rule by hand. When you change the category,
-payee, tag or reporting tags of an imported transaction, Econumo offers to
+payee, tag or labels of an imported transaction, Econumo offers to
 **Create an import rule** for similar imports, with the match text filled in.
 It can also apply the new rule to the other imported transactions it would
 change.

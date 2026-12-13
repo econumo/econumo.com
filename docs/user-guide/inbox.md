@@ -13,6 +13,7 @@ screen); its badge shows how many things are waiting.
 ## In this section
 
 - [Scheduled transactions](/docs/user-guide/inbox/#scheduled-transactions)
+- [Low balance](/docs/user-guide/inbox/#low-balance)
 - [Imported transactions](/docs/user-guide/inbox/#imported-transactions)
 - [Changes that weren't saved](/docs/user-guide/inbox/#changes-that-werent-saved)
 - [Sharing invites](/docs/user-guide/inbox/#sharing-invites)
@@ -36,6 +37,17 @@ Select a row to open its **Transaction details**, then:
   recording anything.
 
 Either way the schedule moves on to its next date.
+
+---
+
+## Low balance
+
+When an account can't cover a payment due in the next three days, a warning
+appears under **Low balance**: the account, the payment and when it is due,
+and how much to add to cover it (*"Add $120.00 to cover it"*). Adding money to
+the account clears the warning; **Dismiss** hides it. See
+[Notifications](/docs/user-guide/notifications/) to get these warnings as push
+notifications too, or to stop showing them in the Inbox.
 
 ---
 

@@ -18,6 +18,7 @@ and you use it at your own risk.
 - [Syncing](/docs/user-guide/simplefin/#syncing)
 - [Using SimpleFIN on another device](/docs/user-guide/simplefin/#using-simplefin-on-another-device)
 - [Disconnecting](/docs/user-guide/simplefin/#disconnecting)
+- [Bank bridges on your own server](/docs/user-guide/simplefin/#bank-bridges-on-your-own-server)
 
 ---
 
@@ -120,3 +121,26 @@ another device, the page asks for the new one.
 
 Press **Disconnect SimpleFIN** and confirm. The connection is removed from
 Econumo; transactions imported earlier stay where they are.
+
+---
+
+## Bank bridges on your own server
+
+On a self-hosted Econumo, the person who runs the server can add **bridges**:
+small services that connect banks SimpleFIN doesn't cover. Each bridge gets its
+own row in **Settings**, under **Data** next to SimpleFIN, named after the bank
+or service.
+
+A bridge works like SimpleFIN. Open its row, paste the **Setup token** you got
+from whoever runs the bridge, choose a passphrase, and press **Connect**. Then
+map its accounts, **Sync now**, and see **Import history**, as described
+above. **Disconnect** removes the connection; transactions imported earlier
+stay.
+
+Some bridges also send purchases your bank shows but hasn't booked yet. They
+appear on the mapped account under **Pending at bank**, are never counted in
+the balance, and are replaced by the real transaction once the bank books it.
+Each bridge's page has a **Show pending transactions** switch, on by default.
+
+Running the server yourself? See
+[Import bridges](/docs/self-hosting/import-bridges/) in the self-hosting guide.

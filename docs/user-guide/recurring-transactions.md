@@ -20,6 +20,7 @@ following date.
 
 - [Creating a recurring transaction](/docs/user-guide/recurring-transactions/#creating-a-recurring-transaction)
 - [Posting or skipping a payment](/docs/user-guide/recurring-transactions/#posting-or-skipping-a-payment)
+- [Ending a schedule](/docs/user-guide/recurring-transactions/#ending-a-schedule)
 - [Editing and deleting a schedule](/docs/user-guide/recurring-transactions/#editing-and-deleting-a-schedule)
 
 ---
@@ -29,17 +30,24 @@ following date.
 Open **Settings → Recurring transactions** and press **Add transaction** (on
 mobile, the **+** button in the header). The dialog is the same one you use for
 [ordinary transactions](/docs/user-guide/transactions/#adding-transactions),
-with one extra field:
+with two extra fields:
 
 - **Type** — **Expense**, **Income**, or **Transfer**, chosen with the tabs at
   the top.
 - **Date** — in the top-right corner. This is the date of the *next* payment;
   every following one is calculated from it.
 - **Account**, **Amount** (with the same built-in calculator), **Category**,
-  **Recipient** (**Sender** on an income schedule), **Tags**, and **Notes** —
-  exactly as in a normal transaction.
+  **Recipient** (**Sender** on an income schedule), **Tag & labels**, and
+  **Notes** — exactly as in a normal transaction.
 - **Repeats** — how often the payment comes back: **Weekly**, **Every 2
-  weeks**, **Monthly**, **Every 3 months**, or **Yearly**.
+  weeks**, **Monthly**, **Every 2 months**, **Every 3 months**, or **Yearly**.
+- **Ends on** — optional. Leave it at **Never** for a payment that repeats
+  for good, or pick the date of the last payment, such as a loan's final
+  instalment. A payment due on that date still counts.
+
+<ScreenshotSet>
+
+</ScreenshotSet>
 
 The list groups your schedules by account, showing the category and interval,
 your notes and recipient, the amount, and the date the next payment falls due.
@@ -92,6 +100,25 @@ Payments that are due today or overdue also collect in your
 [Inbox](/docs/user-guide/inbox/), across all your accounts, under
 **Scheduled transactions**. Select one there to open the same **Transaction
 details** with **POST** and **Skip**, without going to the account first.
+
+---
+
+## Ending a schedule
+
+A schedule ends in one of two ways:
+
+- **By its end date.** Once you post or skip the last payment on or before
+  the **Ends on** date, the schedule is complete.
+- **By hand.** Choose **Complete** in the schedule's three-dots menu in
+  **Settings → Recurring transactions** (on mobile, tap the row). Econumo
+  asks to confirm: no more payments will be expected, and transactions
+  already posted stay.
+
+A completed schedule no longer shows up on the account page, in the Inbox or
+in your budget's upcoming payments. It moves to a collapsed **Completed**
+group in **Settings → Recurring transactions**, where you can
+still edit it, or choose **Uncomplete** to bring it back if you completed it
+by mistake.
 
 ---
 

@@ -115,21 +115,21 @@ accounts, the currency field in the account, budget, envelope and profile
 forms, a budget's **Accounts** and **Savings accounts** lists, and **Merge
 into…**.
 
-**Tags**
+**Tag & labels**
 
-Tags group spending across categories. The **Tags** row lists both kinds side
-by side, and they behave differently when you tap them:
+Tags and labels group spending across categories. The **Tag & labels** row
+lists both side by side, and they behave differently when you tap them:
 
-- **Budget tags**, marked with `#`, are for a project or an event — in the
+- **Tags**, marked with `#`, are for a project or an event — in the
   screenshots, the family tags its Italy vacation expenses with `Italy 2026`.
   A transaction takes only one, so picking a second replaces the first.
-- **Reporting tags** track who or what the money went on — a kid, a pet, a
-  second home. Toggle as many as apply.
+- **Labels** track who or what the money went on — a kid, a pet, a second
+  home. Toggle as many as apply.
 
-Press the `+` button to create a new tag without leaving the dialog (3–64
-characters); see
-[Budget tags and reporting tags](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
-for the difference in full.
+Press the `+` button to create a new tag or label without leaving the dialog
+(3–64 characters); see
+[Tags and labels](/docs/user-guide/classifications/#tags-and-labels) for the
+difference in full.
 
 **Notes**
 

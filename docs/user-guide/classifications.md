@@ -3,7 +3,7 @@ URL: https://econumo.com/docs/user-guide/classifications/
 # Classifications
 
 This section introduces the basics of 'Classifications' in Econumo, including
-**Categories**, **Tags**, and **Payees**. All three entities share similar
+**Categories**, **Tags and labels**, and **Payees**. They share similar
 functionality:
 
 - Create a new item.
@@ -12,14 +12,15 @@ functionality:
 - Archive or unarchive any item.
 
 **Categories** answer "what kind of spending is this?" — they're optional on a
-transaction, but picking one is what makes a budget useful. **Tags** cut
-across categories to group related spending (a trip, a renovation, the dog).
+transaction, but picking one is what makes a budget useful. **Tags** and
+**labels** cut across categories to group related spending (a trip, a
+renovation, the dog).
 **Payees** record who you paid or who paid you.
 
 ## In this section
 
 - [Create a category, tag, or payee](/docs/user-guide/classifications/#create-a-category-tag-or-payee)
-- [Budget tags and reporting tags](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
+- [Tags and labels](/docs/user-guide/classifications/#tags-and-labels)
 - [Update or delete](/docs/user-guide/classifications/#update-or-delete)
 - [Merge duplicates](/docs/user-guide/classifications/#merge-duplicates)
 - [Archive or unarchive](/docs/user-guide/classifications/#archive-or-unarchive)
@@ -29,8 +30,8 @@ across categories to group related spending (a trip, a renovation, the dog).
 
 ## Create a category, tag, or payee
 
-To create a new item, go to **Settings → Categories / Tags / Payees** and press
-**Create category** / **Create tag** / **Create payee** (on mobile, the **+**
+To create a new item, go to **Settings → Categories / Tags & labels / Payees**
+and press **Create category** / **Create tag or label** / **Create payee** (on mobile, the **+**
 button in the header). Expense and income categories are listed separately:
 
 <ScreenshotSet>
@@ -41,8 +42,8 @@ You will need to fill out a few fields, such as:
 
 - **Type** (income/expense) — only for categories
 - **Icon** — only for categories
-- **Kind** (reporting/budget) — only for tags, see
-  [below](/docs/user-guide/classifications/#budget-tags-and-reporting-tags)
+- **Label** or **Tag** — only on the Tags & labels screen, see
+  [below](/docs/user-guide/classifications/#tags-and-labels)
 - **Name** (3–64 characters)
 
 <ScreenshotSet>
@@ -62,28 +63,31 @@ to Settings required.
 
 ---
 
-## Budget tags and reporting tags
+<a id="budget-tags-and-reporting-tags"></a>
 
-Tags come in two kinds, and the **New tag** dialog asks which one you are
-making before anything else:
+## Tags and labels
 
-- **Budget tag** — *"Plan a project or event. Only one tag per transaction."*
-  A vacation, a wedding, a renovation. Because a transaction can carry only
-  one, its spending adds up cleanly, so a budget tag gets a row in your
-  [budget](/docs/user-guide/budgets/) with a limit of its own. Budget tags are
-  marked with `#`.
-- **Reporting tag** — *"Analyse what the money went on. Several tags per
-  transaction allowed."* A kid, a dog, a second home. A transaction can carry
-  as many as you like, so the totals deliberately overlap and take no part in
-  the budget maths. Reporting tags show up in their own
-  [Reporting tags block](/docs/user-guide/budgets/#reporting-tags) at the foot
-  of the budget page.
+**Settings → Tags & labels** holds two kinds of marker, and the dialog that
+**Create tag or label** opens asks which one you are making before anything
+else:
+
+- **Tag** — *"Plan a project or event. Only one tag per transaction."* A
+  vacation, a wedding, a renovation. Because a transaction can carry only one,
+  its spending adds up cleanly, so a tag gets a row in your
+  [budget](/docs/user-guide/budgets/) with a limit of its own. Tags are marked
+  with `#`.
+- **Label** — *"Analyse what the money went on. Several labels per transaction
+  allowed."* A kid, a dog, a second home. A transaction can carry as many as
+  you like, so the totals deliberately overlap and take no part in the budget
+  maths. Labels show up in their own
+  [Labels block](/docs/user-guide/budgets/#labels) at the foot of the budget
+  page.
 
 <ScreenshotSet>
 
 </ScreenshotSet>
 
-The Tags screen keeps the two apart in **BUDGET TAGS** and **REPORTING TAGS**
+The Tags & labels screen keeps the two apart in **TAGS** and **LABELS**
 sections:
 
 <ScreenshotSet>
@@ -91,8 +95,8 @@ sections:
 </ScreenshotSet>
 
 **Note**
-A tag's kind is fixed when you create it and cannot be changed afterwards. If
-you picked the wrong one, create the tag you meant and
+Whether an item is a tag or a label is fixed when you create it and cannot be
+changed afterwards. If you picked the wrong one, create the one you meant and
 [merge](/docs/user-guide/classifications/#merge-duplicates) the other into it.
 
 ---
@@ -120,7 +124,7 @@ Long-lived data collects duplicates: a "Groceries" and a "Food", two spellings
 of the same shop. **Merge into…** in the same three-dots menu folds one into
 another instead of deleting it and losing the history.
 
-1. Open **Settings → Categories** (or **Tags**, or **Payees**).
+1. Open **Settings → Categories** (or **Tags & labels**, or **Payees**).
 2. Choose **Merge into…** in the duplicate's menu. On a phone the same dialog
    arrives as a bottom sheet.
 3. Pick the survivor from the list, or find it with the **Search** box. The

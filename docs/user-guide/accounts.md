@@ -12,6 +12,7 @@ sidebar and the mobile home screen.
 ## In this section
 
 - [Account creation](/docs/user-guide/accounts/#account-creation)
+    - [Account type](/docs/user-guide/accounts/#account-type)
 - [Managing your accounts](/docs/user-guide/accounts/#managing-your-accounts)
     - [Organize accounts in folders](/docs/user-guide/accounts/#organize-accounts-in-folders)
     - [Editing an account](/docs/user-guide/accounts/#editing-an-account)
@@ -22,7 +23,8 @@ sidebar and the mobile home screen.
 ## Account creation
 
 Open **Settings → Accounts** and press the **+** button on the folder you want
-the account in. Specify the account name, current balance, currency, and icon.
+the account in. Specify the account name, current balance, currency, type and
+icon.
 The balance field comes with the same built-in calculator (`+`, `−`, `×`, `÷`,
 `=`) as the [transaction dialog](/docs/user-guide/transactions/#adding-expenses).
 
@@ -33,6 +35,26 @@ The balance field comes with the same built-in calculator (`+`, `−`, `×`, `÷
 **Note**
 The starting balance is recorded as a regular transaction dated the day you
 created the account, so your history starts consistent from day one.
+
+### Account type
+
+The **Type** field is optional. It tells Econumo how far the balance may go
+before a payment is a problem, so it can
+[warn you about a low balance](/docs/user-guide/notifications/) ahead of time:
+
+| Type | Extra field | You're warned when upcoming payments would leave the balance |
+|---|---|---|
+| **Not set** | — | below 0 |
+| **Checking** | **Overdraft limit** (optional) | below 0, or below your overdraft when you set one |
+| **Savings** | — | below 0 |
+| **Credit card** | **Credit limit** (optional) | beyond your credit limit. Without a limit there are no warnings |
+
+<ScreenshotSet>
+
+</ScreenshotSet>
+
+With a credit or overdraft limit set, the account shows how much of it is left
+(for example *$1,200 left*) or how far you are over it.
 
 ---
 
@@ -75,7 +97,7 @@ open its details.
 
 </ScreenshotSet>
 
-Editing lets you change the name, balance, currency, and icon. You can also
+Editing lets you change the name, balance, currency, type and icon. You can also
 open the same dialog from the account page itself via the **Configure** button.
 
 <ScreenshotSet>
