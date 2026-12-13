@@ -37,8 +37,8 @@ named volume (`/app/var/db`). The container reports its health to Docker
 through the built-in `healthcheck` command, which probes the `/health`
 endpoint.
 
-All settings live in `.env`. The defaults work out of the box: SQLite storage
-and open registration. See [Configuration](/docs/self-hosting/configuration/)
+All settings live in `.env`. The sample `.env` works out of the box: SQLite
+storage and open registration. See [Configuration](/docs/self-hosting/configuration/)
 for everything else.
 
 **Note**
@@ -111,6 +111,7 @@ A minimal `/etc/econumo/env`:
 ```dotenv
 DATABASE_URL=sqlite:///var/lib/econumo/db.sqlite
 PORT=8181
+ECONUMO_ALLOW_REGISTRATION=true
 ```
 
 Save this unit as `/etc/systemd/system/econumo.service`:
@@ -155,9 +156,10 @@ but variables already set in the environment always win.
 ---
 ## Create the first user
 
-Open the app and sign up — registration is on by default. Once everyone in
-your household has an account, set `ECONUMO_ALLOW_REGISTRATION=false` and
-apply it with `docker compose up -d`.
+Open the app and sign up: the sample settings above turn registration on
+(without `ECONUMO_ALLOW_REGISTRATION=true` it is off). Once everyone in your
+household has an account, set `ECONUMO_ALLOW_REGISTRATION=false` and apply it
+with `docker compose up -d`.
 
 You can also create users from the command line, with registration turned
 off:

@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preload" href="/_astro/plus-jakarta-sans-latin-wght-normal.eXO_dkmS.woff2" as="font" type="font/woff2" crossorigin><title>Import bridges: connect any bank — Econumo</title><meta name="description" content="Import bridges: connect any bank # Econumo imports bank transactions through SimpleFIN. For a bank SimpleFIN doesn't cover, you can run a bridge: a small HTTP service that reads your bank and speaks the same protocol. Econumo treats each bridge as one more import source. Users connect it in Settings, map its accounts, sync, and see its import history, exactly as with SimpleFIN. (An import bridge is something you run"><link rel="canonical" href="https://econumo.com/docs/self-hosting/import-bridges/"><link rel="shortcut icon" href="/favicon.svg" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><meta property="og:site_name" content="Econumo"><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="og:title" content="Import bridges: connect any bank — Econumo"><meta property="og:description" content="Import bridges: connect any bank # Econumo imports bank transactions through SimpleFIN. For a bank SimpleFIN doesn't cover, you can run a bridge: a small HTTP service that reads your bank and speaks the same protocol. Econumo treats each bridge as one more import source. Users connect it in Settings, map its accounts, sync, and see its import history, exactly as with SimpleFIN. (An import bridge is something you run"><meta property="og:url" content="https://econumo.com/docs/self-hosting/import-bridges/"><meta property="og:image" content="https://econumo.com/econumo-og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="article:published_time" content="2026-12-12T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-12T00:00:00.000Z"><meta property="article:section" content="docs"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Import bridges: connect any bank — Econumo"><meta name="twitter:description" content="Import bridges: connect any bank # Econumo imports bank transactions through SimpleFIN. For a bank SimpleFIN doesn't cover, you can run a bridge: a small HTTP service that reads your bank and speaks the same protocol. Econumo treats each bridge as one more import source. Users connect it in Settings, map its accounts, sync, and see its import history, exactly as with SimpleFIN. (An import bridge is something you run"><meta name="twitter:image" content="https://econumo.com/econumo-og-image.png"><link rel="alternate" type="application/rss+xml" title="Econumo" href="/index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Econumo","item":"https://econumo.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://econumo.com/docs/"},{"@type":"ListItem","position":3,"name":"Import bridges: connect any bank","item":"https://econumo.com/docs/self-hosting/import-bridges/"}]}</script><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40"><meta name="color-scheme" content="light dark"><!-- Google Tag Manager --><script>(function(){const GTM_ID = "GTM-MQM3JZ62";
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer',GTM_ID);})();</script><!-- End Google Tag Manager --><!-- Analytics. data-vitals is the Web Vitals sample rate: at ~200 views/day
+         every page load is needed for stable percentiles. --><script defer src="https://t.kuznetsov.dev/js/twillingate.js" data-key="ak_9a0e50f1282dfa72888cc0ac8aa053f7" data-identity="anonymous" data-vitals="1"></script><!-- Fires the plausible-event-name--* CTA classes at the tracker above.
+         Served by the collector, so it never drifts from the tracker. --><script defer src="https://t.kuznetsov.dev/js/plausible-shim.js"></script><!-- End Analytics --><!-- Affonso affiliate pixel: loaded only for referred visitors, i.e. an
+         affiliate link's id is in the URL (any name the pixel accepts), or an
+         earlier one left the affonso_referral cookie. econumo.com only: the
+         app does not load it; billing reports to Affonso server-side. --><script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var referred = ['ref', 'via', 'aff', 'atp', 'affonso', 'affonso_id'].some(function (k) { return q.get(k); }) ||
+          /(?:^|;\s*)affonso_referral=[^;]/.test(document.cookie);
+        if (!referred) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://cdn.affonso.io/js/pixel.min.js';
+        s.setAttribute('data-affonso', 'cmwirmwzi0031h9pc8rhijzge');
+        s.setAttribute('data-cookie_duration', '30');
+        document.head.appendChild(s);
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.DbDxYhs3.css"></head> <body> <!-- Google Tag Manager (noscript) --><noscript> <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQM3JZ62" height="0" width="0" style="display:none;visibility:hidden"></iframe> </noscript> <!-- End Google Tag Manager (noscript) --> <div id="topBarWrapper" class="top-bar-wrapper fixed inset-x-0 top-0 z-50"> <div class="top-bar mx-auto max-w-6xl px-5 sm:px-8"> <div class="desktop-wrapper flex h-16 items-center gap-6"> <label for="menu-control" class="menu-icon" aria-label="Documentation"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 5H22" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round"></path> <path d="M2 12H22" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round"></path> <path d="M2 19H22" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round"></path> </svg> </label> <nav class="flex flex-1 items-center gap-8"> <a href="/" class="logo menu-link" data-twillingate-event="nav_logo"></a> <div class="nav-wrapper hidden flex-1 items-center justify-end gap-8 min-[961px]:flex"> <ul id="main-nav" class="main-nav part-1 flex items-center gap-7"> <li><a class="menu-link" href="/#sKeyFeatures" data-twillingate-event="nav_key_features">Key Features</a></li> <li><a class="menu-link" href="/#sScreenshots" data-twillingate-event="nav_screenshots">Screenshots</a></li> <li><a class="menu-link" href="/#sPricing" data-twillingate-event="nav_pricing">Pricing</a></li> </ul> <div class="divider h-5 w-px bg-ink/15"></div> <ul class="main-nav part-2 flex items-center"> <li><a href="/docs/" data-twillingate-event="open_docs">Docs</a></li> </ul> </div> </nav> <div class="btn btn-small btn-fill btn-yellow"> <a href="https://app.econumo.com" target="_blank" class="plausible-event-name--signin plausible-event-position--topbar"> Sign In </a> </div> <input type="hidden" name="page-lang" id="page-lang" value="en"> </div> <div id="mobile-menu" class="mobile-wrapper"> <div class="mobile-menu-wrapper"> <ul id="mobile-nav" class="mobile-nav part-1"> <li><a class="mobile-menu-link" href="/#sKeyFeatures" data-twillingate-event="nav_key_features">Key Features</a></li> <li><a class="mobile-menu-link" href="/#sScreenshots" data-twillingate-event="nav_screenshots">Screenshots</a></li> <li><a class="mobile-menu-link" href="/#sPricing" data-twillingate-event="nav_pricing">Pricing</a></li> </ul> <ul class="mobile-nav part-2"> <li><a href="/docs/" data-twillingate-event="open_docs">Docs</a></li> </ul> </div> </div> </div> </div> <div class="main-overlay"></div>  <div class="content-wrapper"> <div class="content"> <input type="checkbox" class="hidden toggle" id="menu-control"> <input type="checkbox" class="hidden toggle" id="toc-control"> <main class="container flex gap-10"> <aside class="book-menu"> <div class="book-menu-content"> <nav> <div class="book-search"> <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/"> <div class="book-search-spinner hidden"></div> <ul id="book-search-results"></ul> </div> <ul> <li> <a href="/docs/"> Getting Started </a>   </li><li> <a href="/docs/edition/"> Editions </a>   </li><li> <a href="/docs/user-guide/"> User Guide </a> <ul> <li> <a href="/docs/user-guide/accounts/"> Accounts </a>  </li><li> <a href="/docs/user-guide/transactions/"> Transactions </a>  </li><li> <a href="/docs/user-guide/recurring-transactions/"> Recurring transactions </a>  </li><li> <a href="/docs/user-guide/search/"> Search </a>  </li><li> <a href="/docs/user-guide/inbox/"> Inbox </a>  </li><li> <a href="/docs/user-guide/classifications/"> Classifications </a>  </li><li> <a href="/docs/user-guide/budgets/"> Budgets </a>  </li><li> <a href="/docs/user-guide/plan/"> Plan </a>  </li><li> <a href="/docs/user-guide/debts/"> Debts </a>  </li><li> <a href="/docs/user-guide/reports/"> Reports </a>  </li><li> <a href="/docs/user-guide/shared-access/"> Shared access </a>  </li><li> <a href="/docs/user-guide/multi-currency/"> Multi-Currency </a>  </li><li> <a href="/docs/user-guide/currencies/"> Currencies </a>  </li><li> <a href="/docs/user-guide/user-profile/"> User profile </a>  </li><li> <a href="/docs/user-guide/ai-assistants/"> AI assistants (MCP) </a>  </li><li> <a href="/docs/user-guide/import-data/"> Import data </a> <ul> <li> <a href="/docs/user-guide/csv-import-export/"> CSV Import &amp; Export </a> </li><li> <a href="/docs/user-guide/apple-wallet/"> Apple Wallet </a> </li><li> <a href="/docs/user-guide/simplefin/"> SimpleFIN </a> </li><li> <a href="/docs/user-guide/import-rules/"> Import rules </a> </li> </ul> </li> </ul>  </li><li> <a href="/docs/apps/"> Apps </a>   </li><li> <a href="/docs/self-hosting/"> Self-Hosting </a> <ul> <li> <a href="/docs/self-hosting/installation/"> Installation </a>  </li><li> <a href="/docs/self-hosting/configuration/"> Configuration </a>  </li><li> <a href="/docs/self-hosting/single-sign-on/"> Single sign-on </a>  </li><li> <a href="/docs/self-hosting/notifications/"> Notifications </a>  </li><li> <a href="/docs/self-hosting/import-bridges/" class="active"> Import bridges </a>  </li><li> <a href="/docs/self-hosting/multi-currency/"> Multi-Currency Support </a>  </li><li> <a href="/docs/self-hosting/backups/"> Backups </a>  </li><li> <a href="/docs/self-hosting/cli-commands/"> CLI commands </a>  </li><li> <a href="/docs/self-hosting/debug/"> Debug </a>  </li> </ul>  </li><li> <a href="/docs/api/"> API </a>   </li><li> <a href="/docs/comparison/"> Econumo compared </a> <ul> <li> <a href="/docs/comparison/econumo-vs-actualbudget/"> vs Actual Budget </a>  </li><li> <a href="/docs/comparison/econumo-vs-ynab/"> vs YNAB </a>  </li><li> <a href="/docs/comparison/econumo-vs-firefly-iii/"> vs Firefly III </a>  </li><li> <a href="/docs/comparison/econumo-vs-maybe-finance/"> vs Maybe Finance </a>  </li><li> <a href="/docs/comparison/econumo-vs-ezbookkeeping/"> vs ezBookkeeping </a>  </li><li> <a href="/docs/comparison/econumo-vs-gnucash/"> vs GnuCash </a>  </li> </ul>  </li><li> <a href="/docs/faq/"> FAQ </a>   </li><li> <a href="/docs/contact-us/"> Contact Us </a>  <br> </li><li> <a href="/posts/"> Blog </a>   </li><li> <a href="/releases/"> Releases </a>  <br> </li><li> <a href="/docs/legal/privacy-policy/"> Privacy Policy </a>   </li><li> <a href="/docs/legal/terms-of-service/"> Terms of Service </a>   </li><li> <a href="/docs/legal/refund-policy/"> Refund Policy </a>  <br> </li> </ul> <ul> <li> <a href="https://github.com/econumo" target="_blank" rel="noopener"> GitHub </a> </li><li> <a href="https://x.com/econumo" target="_blank" rel="noopener"> X (Twitter) </a> </li> </ul> </nav> </div> </aside> <div class="book-page"> <header class="book-header"> <div class="flex align-center justify-between"> <strong>Import bridges: connect any bank</strong> <label for="toc-control"></label> </div> </header>  <article class="book-article"> <h1 id="import-bridges-connect-any-bank">Import bridges: connect any bank <a class="anchor" href="#import-bridges-connect-any-bank">#</a></h1>
+<p>Econumo imports bank transactions through <a href="/docs/user-guide/simplefin/">SimpleFIN</a>.
+For a bank SimpleFIN doesn’t cover, you can run a <strong>bridge</strong>: a small HTTP
+service that reads your bank and speaks the same protocol. Econumo treats each
+bridge as one more import source. Users connect it in Settings, map its
+accounts, sync, and see its import history, exactly as with SimpleFIN. (An
+import bridge is something you run yourself. It is not SimpleFIN Bridge, the
+paid service.)</p>
+<p>Econumo ships no bank connectors itself. A bridge lives in its own repository,
+written by you or by someone in the community. The
+<a href="https://github.com/econumo/bridge-example">example bridge</a> serves made-up data
+and is the template to copy.</p>
+<blockquote class="book-hint info"><p><strong>Note</strong>
+Import bridges arrive in the release after v1.8.1. They are not in v1.8.1 or
+earlier. Until that release is out, build an Econumo image from the
+<a href="https://github.com/econumo/econumo">source</a> to try them.</p></blockquote>
+<h2 id="in-this-section">In this section <a class="anchor" href="#in-this-section">#</a></h2>
+<ul>
+<li><a href="/docs/self-hosting/import-bridges/#add-a-bridge-to-your-instance">Add a bridge to your instance</a></li>
+<li><a href="/docs/self-hosting/import-bridges/#security">Security</a></li>
+<li><a href="/docs/self-hosting/import-bridges/#renaming-and-removing-bridges">Renaming and removing bridges</a></li>
+<li><a href="/docs/self-hosting/import-bridges/#write-your-own-bridge">Write your own bridge</a></li>
+<li><a href="/docs/self-hosting/import-bridges/#the-protocol-in-short">The protocol in short</a></li>
+<li><a href="/docs/self-hosting/import-bridges/#check-your-bridge">Check your bridge</a></li>
+<li><a href="/docs/self-hosting/import-bridges/#share-it-with-the-community">Share it with the community</a></li>
+</ul>
+<hr/>
+<h2 id="add-a-bridge-to-your-instance">Add a bridge to your instance <a class="anchor" href="#add-a-bridge-to-your-instance">#</a></h2>
+<h3 id="the-setting">The setting <a class="anchor" href="#the-setting">#</a></h3>
+<p>List your bridges in <code>ECONUMO_IMPORT_BRIDGES</code> as comma-separated <code>Name=URL</code>
+entries:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#FFAB70">ECONUMO_IMPORT_BRIDGES</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">Monobank=http://mono-bridge:8192,City Bank=https://city-bridge.example.net</span></span></code></pre>
+<ul>
+<li><strong>Up to 10 entries.</strong></li>
+<li><strong>Name</strong>: 1–32 characters: letters, digits, spaces and dashes, starting with
+a letter or a digit. Users see it as you wrote it: as the row in Settings,
+the page title, and the source of imported transactions.</li>
+<li><strong>URL</strong>: an origin only. <code>http</code> or <code>https</code>, a host name or IP address, and
+an optional port, with no path, user, password or query. Host names can’t
+contain underscores, so a Compose service called <code>city_bridge</code> won’t work;
+name it <code>city-bridge</code>.</li>
+<li><strong>No duplicates.</strong> Two entries can’t have names with the same id (see
+<a href="/docs/self-hosting/import-bridges/#renaming-and-removing-bridges">Renaming and removing bridges</a>),
+such as <code>City Bank</code> and <code>City-Bank</code>, or point at the same origin.</li>
+</ul>
+<p>Plain <code>http://</code> and private or LAN addresses are allowed, because you chose
+them. You don’t need <code>ECONUMO_IMPORT_ALLOW_PRIVATE_HOSTS</code> for bridges.
+Bridges work whether SimpleFIN is on or off.</p>
+<p>A mistake in the setting stops the server at start-up with a message such as
+<code>ECONUMO_IMPORT_BRIDGES: entry 2: has an invalid address</code>. The message gives
+the entry’s position and never repeats its URL.</p>
+<h3 id="run-a-bridge-next-to-econumo-with-docker-compose">Run a bridge next to Econumo with Docker Compose <a class="anchor" href="#run-a-bridge-next-to-econumo-with-docker-compose">#</a></h3>
+<p>Add the bridge as a service in the same Compose project as Econumo, so Econumo
+reaches it by its service name. For the example bridge:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> clone</span><span style="color:#9ECBFF"> https://github.com/econumo/bridge-example</span></span>
+<span class="line"><span style="color:#79B8FF">printf</span><span style="color:#9ECBFF"> &#39;BRIDGE_TOKEN=%s\n&#39;</span><span style="color:#9ECBFF"> &quot;$(</span><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> rand </span><span style="color:#79B8FF">-hex</span><span style="color:#79B8FF"> 32</span><span style="color:#9ECBFF">)&quot;</span><span style="color:#F97583"> &gt;</span><span style="color:#9ECBFF"> bridge.env</span></span>
+<span class="line"><span style="color:#B392F0">chmod</span><span style="color:#79B8FF"> 600</span><span style="color:#9ECBFF"> bridge.env</span></span></code></pre>
+<p><code>bridge.env</code> holds the token, which gives access to the bank feed: keep it out
+of version control (add it to <code>.gitignore</code> if the folder is a Git checkout).</p>
+<p>In <code>docker-compose.yml</code>, next to the <code>econumo</code> service:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">services</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  econumo</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#6A737D">    # ... unchanged ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">  example-bridge</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    build</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">./bridge-example</span></span>
+<span class="line"><span style="color:#85E89D">    env_file</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">bridge.env</span></span>
+<span class="line"><span style="color:#85E89D">    restart</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">unless-stopped</span></span></code></pre>
+<p>In Econumo’s <code>.env</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#FFAB70">ECONUMO_IMPORT_BRIDGES</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">Example=http://example-bridge:8192</span></span></code></pre>
+<p>Then run <code>docker compose up -d</code>. Compose builds the bridge’s image the first
+time. The bridge publishes no port, so only containers in the project can
+reach it, and its token stays in <code>bridge.env</code>, not in Econumo’s <code>.env</code>.</p>
+<p>Without Docker, run the bridge on the same machine and use
+<code>ECONUMO_IMPORT_BRIDGES=Example=http://localhost:8192</code>.</p>
+<h3 id="connect-it-in-the-app">Connect it in the app <a class="anchor" href="#connect-it-in-the-app">#</a></h3>
+<p>The person whose bank the bridge reads opens <strong>Settings</strong>. The bridge has its
+own row, named as in the setting, next to SimpleFIN. They open it, paste the
+bridge’s token (the value of <code>BRIDGE_TOKEN</code>), and continue as for
+<a href="/docs/user-guide/simplefin/">SimpleFIN</a>: a passphrase, account mapping,
+<strong>Sync now</strong> and the import history.</p>
+<p>As with SimpleFIN, the page needs Econumo opened over HTTPS or on <code>localhost</code>:
+the browser encrypts the bridge’s access address with the user’s passphrase
+before it is stored.</p>
+<p><strong>Disconnect</strong> deletes that user’s connection: its account mappings and import
+history. Transactions already imported stay. Nothing is revoked at the bridge
+or the bank. To cut access off, change the bridge’s token.</p>
+<h3 id="pending-transactions">Pending transactions <a class="anchor" href="#pending-transactions">#</a></h3>
+<p>A bridge can also send the bank’s holds: purchases the bank shows but hasn’t
+booked yet. Econumo shows them read-only on the mapped account, never counts
+them in balances, and imports the purchase once the bank books it. Each
+connection’s page has a <strong>Show pending transactions</strong> switch, on by default.
+Whether you get holds depends on the bridge.</p>
+<hr/>
+<h2 id="security">Security <a class="anchor" href="#security">#</a></h2>
+<ul>
+<li><strong>Plain <code>http://</code> sends the token in clear text</strong> between Econumo and the
+bridge, and so does every request’s access password. That’s fine on a
+Compose network or on one machine. Across a LAN or the internet, use
+<code>https://</code>.</li>
+<li><strong>Keep the token out of logs.</strong> The claim request carries the token in its
+path (<code>/claim/&lt;token&gt;</code>). If a proxy in front of the bridge logs request
+paths, leave <code>/claim/</code> out of its logs.</li>
+<li><strong>Give the bridge its own origin.</strong> Don’t put anything else on that scheme,
+host and port: Econumo sends requests to paths on it.</li>
+<li><strong>One bridge serves one person’s bank.</strong> Whoever holds a bridge’s token can
+read that feed. Every user of your instance sees every bridge’s row in
+Settings, but only someone with its token can connect. A second person’s bank
+is a second bridge instance, with its own token and its own entry.</li>
+<li>Econumo sends what a user enters for a bridge only to that bridge’s address.
+It never follows a redirect from a bridge and uses no proxy from the
+environment.</li>
+</ul>
+<hr/>
+<h2 id="renaming-and-removing-bridges">Renaming and removing bridges <a class="anchor" href="#renaming-and-removing-bridges">#</a></h2>
+<p>Econumo derives an id from each name: lowercase, with spaces turned into
+dashes (<code>City Bank</code> becomes <code>city-bank</code>). Every user’s connection, account
+mappings and import history are stored under that id, so:</p>
+<ul>
+<li><strong>Keep names stable.</strong> If a new name changes the id (<code>Monobank</code> to
+<code>Mono Bank</code>), the old connections are hidden and users must connect again.
+Putting the old name back brings them back.</li>
+<li><strong>Changes that keep the id</strong> (<code>city bank</code> to <code>City-Bank</code>) change nothing
+stored. Users see the new name within about 10 minutes.</li>
+<li><strong>A different bank needs a different id.</strong> If you point an entry at another
+bank, give it a name with a new id, or reconnecting users keep the old
+bank’s mappings and history.</li>
+<li><strong>Removing an entry</strong> hides its row and connections. The data stays until
+you delete it, and comes back if the entry returns.</li>
+</ul>
+<p>Three <a href="/docs/self-hosting/cli-commands/#import-bridges">CLI commands</a> manage
+stored connections for every user at once. <code>bridge:list</code> only reads, so it
+works on a running server:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> exec</span><span style="color:#9ECBFF"> econumo</span><span style="color:#9ECBFF"> /app/econumo</span><span style="color:#9ECBFF"> bridge:list</span></span></code></pre>
+<p>To rename a bridge without anyone reconnecting, stop Econumo, run
+<code>bridge:rename</code>, then change the name in <code>.env</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> stop</span><span style="color:#9ECBFF"> econumo</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> --entrypoint</span><span style="color:#9ECBFF"> /app/econumo</span><span style="color:#9ECBFF"> econumo</span><span style="color:#9ECBFF"> bridge:rename</span><span style="color:#9ECBFF"> Monobank</span><span style="color:#9ECBFF"> &quot;Mono Bank&quot;</span></span>
+<span class="line"><span style="color:#6A737D"># now change Monobank to &quot;Mono Bank&quot; in ECONUMO_IMPORT_BRIDGES in .env</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span></span></code></pre>
+<p>To delete every user’s connection to a bridge you no longer run, stop Econumo,
+remove the entry from <code>.env</code>, then run <code>bridge:delete</code>. Without <code>--force</code> it
+only prints what it would delete:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> stop</span><span style="color:#9ECBFF"> econumo</span></span>
+<span class="line"><span style="color:#6A737D"># now remove &quot;Old Bank&quot; from ECONUMO_IMPORT_BRIDGES in .env</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> --entrypoint</span><span style="color:#9ECBFF"> /app/econumo</span><span style="color:#9ECBFF"> econumo</span><span style="color:#9ECBFF"> bridge:delete</span><span style="color:#9ECBFF"> &quot;Old Bank&quot;</span><span style="color:#79B8FF"> --force</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span></span></code></pre>
+<p>Use <code>docker compose run</code>, not <code>exec</code>: <code>run</code> starts a fresh container that reads
+the edited <code>.env</code>. Only rename a bridge onto the same bridge. The stored
+credentials belong to the address they were claimed from.</p>
+<hr/>
+<h2 id="write-your-own-bridge">Write your own bridge <a class="anchor" href="#write-your-own-bridge">#</a></h2>
+<p>A bridge is an HTTP server that answers two requests. It needs no database,
+and it can be written in any language. To start:</p>
+<ol>
+<li>Copy the <a href="https://github.com/econumo/bridge-example">example bridge</a>. It is
+one small Go package with no dependencies beyond the standard library.</li>
+<li>Keep <code>main.go</code>: it handles the token, the protocol and the JSON, and knows
+nothing about banks.</li>
+<li>Replace <code>connector.go</code>. It has three functions:
+<ul>
+<li><code>ListAccounts</code> returns the accounts the bank shows.</li>
+<li><code>ListTransactions</code> returns one account’s booked transactions between two
+moments.</li>
+<li><code>ListPending</code> returns the account’s holds, or nothing if the bank doesn’t
+show them.</li>
+</ul>
+</li>
+<li>Read the bank’s own settings, such as an API key, from environment
+variables.</li>
+<li>Run the tests while you work: <code>go vet ./... &amp;&amp; go test ./...</code>.</li>
+</ol>
+<p>To try the example as it is, make a token and run it:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> rand</span><span style="color:#79B8FF"> -hex</span><span style="color:#79B8FF"> 32</span></span>
+<span class="line"><span style="color:#E1E4E8">BRIDGE_TOKEN</span><span style="color:#F97583">=&lt;</span><span style="color:#9ECBFF">your</span><span style="color:#B392F0"> token</span><span style="color:#E1E4E8">&gt; </span><span style="color:#9ECBFF">go</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> .</span></span></code></pre>
+<p>It listens on port 8192 (set <code>PORT</code> to change it) and serves an “Example Bank”
+with a Checking and a Savings account.</p>
+<p>Writing in another language? The repository’s
+<a href="https://github.com/econumo/bridge-example/blob/main/PROTOCOL.md">PROTOCOL.md</a>
+is the whole contract. Using a coding agent? Point it at the repository’s
+<code>AGENTS.md</code>.</p>
+<hr/>
+<h2 id="the-protocol-in-short">The protocol in short <a class="anchor" href="#the-protocol-in-short">#</a></h2>
+<p><a href="https://github.com/econumo/bridge-example/blob/main/PROTOCOL.md">PROTOCOL.md</a>
+is the source of truth. This is the shape of it.</p>
+<p><strong>Settings.</strong> <code>BRIDGE_TOKEN</code> is the secret the operator sets and the user
+pastes into Econumo. It must be at least 32 characters from
+<code>A-Z a-z 0-9 . _ ~ -</code>; refuse to start otherwise.</p>
+<p><strong>1. Claim: <code>POST /claim/&lt;token&gt;</code></strong>, with an empty body.</p>
+<ul>
+<li>If the token matches, answer <code>200</code> with the <strong>access URL</strong> as plain text, for
+example <code>http://bridge:&lt;password&gt;@bridge.example.com:8192</code>. It must be on the
+same origin as the address in <code>ECONUMO_IMPORT_BRIDGES</code> (build it from the
+request’s <code>Host</code> header and <code>X-Forwarded-Proto</code>), and carry a user and a
+password that is not the token. Derive the password from the token, for
+example with an HMAC, so nothing is stored and the claim can be repeated.</li>
+<li>A wrong token gets <code>403</code>. Compare tokens in constant time.</li>
+</ul>
+<p><strong>2. Accounts: <code>GET &lt;access URL&gt;/accounts</code></strong>, with Basic authentication from
+the access URL.</p>
+<ul>
+<li><code>balances-only=1</code>: the account list, without transactions.</li>
+<li>Otherwise <code>start-date</code> and <code>end-date</code>, in Unix seconds, with the end
+excluded. Return every booked transaction with
+<code>start-date &lt;= posted &lt; end-date</code>. Filter by the timestamp, not by the day:
+Econumo asks from the user’s local midnight, which is rarely midnight in UTC.
+Econumo asks for at most 400 days at a time.</li>
+<li><code>pending=1</code> comes with every transaction request. A bridge that can see the
+bank’s holds adds them with <code>&quot;pending&quot;: true</code>; one that can’t ignores it.</li>
+<li>A wrong password gets <code>401</code> or <code>403</code>, and Econumo asks the user to reconnect.
+Any other error (say <code>502</code> when the bank is down) means “try again later”.
+Econumo never follows a redirect.</li>
+</ul>
+<p>The answer is JSON:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;errors&quot;</span><span style="color:#E1E4E8">: [],</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;accounts&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;org&quot;</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">&quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Example Bank&quot;</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;id&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;checking&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Checking&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;currency&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;USD&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;balance&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;1520.37&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;transactions&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">        {</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;id&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;checking-20260301&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;posted&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1772366400</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;amount&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;-4.50&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;description&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Card payment&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;payee&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;Corner Coffee&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;pending&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">      ]</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><code>amount</code> and <code>balance</code> are decimal strings; a negative amount is money out.
+Strings in <code>errors</code> are shown to the user with the sync in Import history.</p>
+<p><strong>Rules.</strong></p>
+<ul>
+<li>Account ids and transaction ids never change, and they are unique: account
+ids across the bridge (ignoring case and spaces), transaction ids within an
+account. Econumo imports a row once and recognizes it by its id afterwards,
+so two payments that share an id import as one. If the bank gives no id,
+build one from fields that never change and tell payments apart.</li>
+<li>A booked transaction keeps its id, time and amount. Return a row as booked
+only once it won’t change.</li>
+<li>Holds are the full list the bank shows <strong>now</strong>, whatever the date range.
+After a sync with no <code>errors</code> whose range reaches today, a hold you stopped
+returning disappears from Econumo. After other syncs it stays, and a hold
+not seen for 14 days is dropped. Never send the same id as both pending and
+booked.</li>
+<li>Every response is under 16 MiB.</li>
+<li>No response or error text contains a secret, except the access URL in the
+claim answer.</li>
+<li>Behind an HTTPS proxy, the proxy must pass the original <code>Host</code> header and
+send <code>X-Forwarded-Proto: https</code>. Otherwise the bridge hands out an access URL
+on another origin, and Econumo refuses it.</li>
+</ul>
+<hr/>
+<h2 id="check-your-bridge">Check your bridge <a class="anchor" href="#check-your-bridge">#</a></h2>
+<p>The example repository includes a checker that sends these requests to a
+running bridge, in any language, and prints PASS or FAIL for each rule. It
+needs only Go:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#E1E4E8">BRIDGE_TOKEN</span><span style="color:#F97583">=&lt;</span><span style="color:#9ECBFF">your</span><span style="color:#B392F0"> token</span><span style="color:#E1E4E8">&gt; </span><span style="color:#9ECBFF">go</span><span style="color:#9ECBFF"> run</span><span style="color:#9ECBFF"> github.com/econumo/bridge-example/check@latest</span><span style="color:#9ECBFF"> http://localhost:8192</span></span></code></pre>
+<p>It reads real data through the bridge, so run it against your own bank feed.
+It never prints the token, and it exits with status 1 when a rule fails. It
+can’t tell whether an id stays the same over weeks or whether the bank’s
+amounts are right. Those are yours to check.</p>
+<hr/>
+<h2 id="share-it-with-the-community">Share it with the community <a class="anchor" href="#share-it-with-the-community">#</a></h2>
+<p>Wrote a bridge for a real bank? Make sure the checker passes, then open a pull
+request that adds a line to the <strong>Community bridges</strong> list in the
+<a href="https://github.com/econumo/bridge-example#community-bridges">example bridge’s README</a>:
+the bank or service, the country, and a link to your repository. Other
+self-hosters find bridges there.</p> </article>  <footer class="book-footer"> <div class="flex flex-wrap justify-between"></div> </footer> <label for="menu-control" class="book-menu-overlay"></label> </div> </main> </div> </div>  <script defer src="/scripts/top-bar.js"></script>  <script defer src="/scripts/navigation.js"></script> <script defer src="/scripts/mobile.js"></script> <script defer src="/scripts/book.js"></script> <script defer src="/scripts/search.js"></script> </body> </html>

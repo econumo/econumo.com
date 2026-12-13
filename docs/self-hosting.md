@@ -16,6 +16,8 @@ This section covers installing, configuring and running your instance.
 - [Installation](/docs/self-hosting/installation/): Docker or a single binary, HTTPS, upgrading
 - [Configuration](/docs/self-hosting/configuration/): environment variables, database, email, sign-up, optional features
 - [Single sign-on](/docs/self-hosting/single-sign-on/): Google, Apple, or your own OpenID Connect provider
+- [Notifications](/docs/self-hosting/notifications/): web push and Telegram
+- [Import bridges](/docs/self-hosting/import-bridges/): connect banks SimpleFIN doesn't cover, and write your own bridge
 - [Multi-Currency Support](/docs/self-hosting/multi-currency/): currencies and exchange rates
 - [Backups](/docs/self-hosting/backups/): copying, restoring, continuous replication
 - [CLI commands](/docs/self-hosting/cli-commands/): managing users, currencies and data from the terminal

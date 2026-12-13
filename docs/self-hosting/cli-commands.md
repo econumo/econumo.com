@@ -36,6 +36,9 @@ directly as shown above. `docker compose exec econumo bash` does not work.
 - [User management](/docs/self-hosting/cli-commands/#user-management)
 - [Currencies](/docs/self-hosting/cli-commands/#currencies)
 - [Data](/docs/self-hosting/cli-commands/#data)
+- [Household connections](/docs/self-hosting/cli-commands/#household-connections)
+- [Notifications](/docs/self-hosting/cli-commands/#notifications)
+- [Import bridges](/docs/self-hosting/cli-commands/#import-bridges)
 - [Access tokens and apps](/docs/self-hosting/cli-commands/#access-tokens-and-apps)
 
 ---
@@ -121,6 +124,49 @@ The `migration:*` commands are one-off data repairs. The server runs them
 by itself during upgrades, so you don't need to run them.
 
 ---
+## Household connections
+
+```sh
+# Connect every active user with a verified email to every other one
+docker compose exec econumo /app/econumo connection:connect-all
+```
+
+Run it once after turning on `ECONUMO_AUTO_CONNECT`, so users who already
+exist are connected too.
+Arrives in the release after v1.8.1.
+
+---
+## Notifications
+
+```sh
+# Print a new VAPID key pair; the private key goes in ECONUMO_NOTIFY_WEBPUSH_KEY
+docker compose exec econumo /app/econumo notify:webpush-key
+```
+
+Run it once per instance and keep the key. See
+[Notifications](/docs/self-hosting/notifications/#web-push). Arrives in the
+release after v1.8.1.
+
+---
+## Import bridges
+
+```sh
+# List bridges from the setting and from stored connections (safe while running)
+docker compose exec econumo /app/econumo bridge:list
+
+# With Econumo stopped: move every connection to a new name, then rename in .env
+docker compose run --rm --entrypoint /app/econumo econumo bridge:rename <old name> <new name>
+
+# With Econumo stopped and the entry removed from .env: delete every connection
+docker compose run --rm --entrypoint /app/econumo econumo bridge:delete <name> [--force]
+```
+
+`bridge:delete` only prints what it would delete until you add `--force`.
+Imported transactions always stay. See
+[Import bridges](/docs/self-hosting/import-bridges/#renaming-and-removing-bridges)
+for the order of the steps. Arrives in the release after v1.8.1.
+
+---
 ## Access tokens and apps
 
 ```sh
@@ -128,8 +174,8 @@ by itself during upgrades, so you don't need to run them.
 docker compose exec econumo /app/econumo token:purge [days]
 ```
 
-The next release adds `app:*` commands for the OAuth apps that AI clients
-use to connect to the [MCP server](/docs/user-guide/ai-assistants/).
+The `app:*` commands manage the OAuth apps that AI clients use to connect to
+the [MCP server](/docs/user-guide/ai-assistants/).
 Clients such as Claude and Codex register themselves, so you only need these
 commands to inspect, disconnect or remove apps:
 

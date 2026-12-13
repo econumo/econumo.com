@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="preload" href="/_astro/plus-jakarta-sans-latin-wght-normal.eXO_dkmS.woff2" as="font" type="font/woff2" crossorigin><title>Notifications: web push and Telegram — Econumo</title><meta name="description" content="Notifications: web push and Telegram # Econumo can tell people about things that need their attention without them opening the app: Low balance: an account can't cover a payment due in the next three days: a recurring payment, or a transaction entered in advance. Daily reminder: on a day with no new transactions, a nudge to log what was spent. Each user turns it on and picks the hour. Both"><link rel="canonical" href="https://econumo.com/docs/self-hosting/notifications/"><link rel="shortcut icon" href="/favicon.svg" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><meta property="og:site_name" content="Econumo"><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="og:title" content="Notifications: web push and Telegram — Econumo"><meta property="og:description" content="Notifications: web push and Telegram # Econumo can tell people about things that need their attention without them opening the app: Low balance: an account can't cover a payment due in the next three days: a recurring payment, or a transaction entered in advance. Daily reminder: on a day with no new transactions, a nudge to log what was spent. Each user turns it on and picks the hour. Both"><meta property="og:url" content="https://econumo.com/docs/self-hosting/notifications/"><meta property="og:image" content="https://econumo.com/econumo-og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="article:published_time" content="2026-12-12T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-12T00:00:00.000Z"><meta property="article:section" content="docs"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Notifications: web push and Telegram — Econumo"><meta name="twitter:description" content="Notifications: web push and Telegram # Econumo can tell people about things that need their attention without them opening the app: Low balance: an account can't cover a payment due in the next three days: a recurring payment, or a transaction entered in advance. Daily reminder: on a day with no new transactions, a nudge to log what was spent. Each user turns it on and picks the hour. Both"><meta name="twitter:image" content="https://econumo.com/econumo-og-image.png"><link rel="alternate" type="application/rss+xml" title="Econumo" href="/index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Econumo","item":"https://econumo.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://econumo.com/docs/"},{"@type":"ListItem","position":3,"name":"Notifications: web push and Telegram","item":"https://econumo.com/docs/self-hosting/notifications/"}]}</script><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40"><meta name="color-scheme" content="light dark"><!-- Google Tag Manager --><script>(function(){const GTM_ID = "GTM-MQM3JZ62";
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer',GTM_ID);})();</script><!-- End Google Tag Manager --><!-- Analytics. data-vitals is the Web Vitals sample rate: at ~200 views/day
+         every page load is needed for stable percentiles. --><script defer src="https://t.kuznetsov.dev/js/twillingate.js" data-key="ak_9a0e50f1282dfa72888cc0ac8aa053f7" data-identity="anonymous" data-vitals="1"></script><!-- Fires the plausible-event-name--* CTA classes at the tracker above.
+         Served by the collector, so it never drifts from the tracker. --><script defer src="https://t.kuznetsov.dev/js/plausible-shim.js"></script><!-- End Analytics --><!-- Affonso affiliate pixel: loaded only for referred visitors, i.e. an
+         affiliate link's id is in the URL (any name the pixel accepts), or an
+         earlier one left the affonso_referral cookie. econumo.com only: the
+         app does not load it; billing reports to Affonso server-side. --><script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var referred = ['ref', 'via', 'aff', 'atp', 'affonso', 'affonso_id'].some(function (k) { return q.get(k); }) ||
+          /(?:^|;\s*)affonso_referral=[^;]/.test(document.cookie);
+        if (!referred) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://cdn.affonso.io/js/pixel.min.js';
+        s.setAttribute('data-affonso', 'cmwirmwzi0031h9pc8rhijzge');
+        s.setAttribute('data-cookie_duration', '30');
+        document.head.appendChild(s);
+      })();
+    </script><link rel="stylesheet" href="/_astro/Layout.DbDxYhs3.css"></head> <body> <!-- Google Tag Manager (noscript) --><noscript> <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQM3JZ62" height="0" width="0" style="display:none;visibility:hidden"></iframe> </noscript> <!-- End Google Tag Manager (noscript) --> <div id="topBarWrapper" class="top-bar-wrapper fixed inset-x-0 top-0 z-50"> <div class="top-bar mx-auto max-w-6xl px-5 sm:px-8"> <div class="desktop-wrapper flex h-16 items-center gap-6"> <label for="menu-control" class="menu-icon" aria-label="Documentation"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M2 5H22" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round"></path> <path d="M2 12H22" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round"></path> <path d="M2 19H22" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round"></path> </svg> </label> <nav class="flex flex-1 items-center gap-8"> <a href="/" class="logo menu-link" data-twillingate-event="nav_logo"></a> <div class="nav-wrapper hidden flex-1 items-center justify-end gap-8 min-[961px]:flex"> <ul id="main-nav" class="main-nav part-1 flex items-center gap-7"> <li><a class="menu-link" href="/#sKeyFeatures" data-twillingate-event="nav_key_features">Key Features</a></li> <li><a class="menu-link" href="/#sScreenshots" data-twillingate-event="nav_screenshots">Screenshots</a></li> <li><a class="menu-link" href="/#sPricing" data-twillingate-event="nav_pricing">Pricing</a></li> </ul> <div class="divider h-5 w-px bg-ink/15"></div> <ul class="main-nav part-2 flex items-center"> <li><a href="/docs/" data-twillingate-event="open_docs">Docs</a></li> </ul> </div> </nav> <div class="btn btn-small btn-fill btn-yellow"> <a href="https://app.econumo.com" target="_blank" class="plausible-event-name--signin plausible-event-position--topbar"> Sign In </a> </div> <input type="hidden" name="page-lang" id="page-lang" value="en"> </div> <div id="mobile-menu" class="mobile-wrapper"> <div class="mobile-menu-wrapper"> <ul id="mobile-nav" class="mobile-nav part-1"> <li><a class="mobile-menu-link" href="/#sKeyFeatures" data-twillingate-event="nav_key_features">Key Features</a></li> <li><a class="mobile-menu-link" href="/#sScreenshots" data-twillingate-event="nav_screenshots">Screenshots</a></li> <li><a class="mobile-menu-link" href="/#sPricing" data-twillingate-event="nav_pricing">Pricing</a></li> </ul> <ul class="mobile-nav part-2"> <li><a href="/docs/" data-twillingate-event="open_docs">Docs</a></li> </ul> </div> </div> </div> </div> <div class="main-overlay"></div>  <div class="content-wrapper"> <div class="content"> <input type="checkbox" class="hidden toggle" id="menu-control"> <input type="checkbox" class="hidden toggle" id="toc-control"> <main class="container flex gap-10"> <aside class="book-menu"> <div class="book-menu-content"> <nav> <div class="book-search"> <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/"> <div class="book-search-spinner hidden"></div> <ul id="book-search-results"></ul> </div> <ul> <li> <a href="/docs/"> Getting Started </a>   </li><li> <a href="/docs/edition/"> Editions </a>   </li><li> <a href="/docs/user-guide/"> User Guide </a> <ul> <li> <a href="/docs/user-guide/accounts/"> Accounts </a>  </li><li> <a href="/docs/user-guide/transactions/"> Transactions </a>  </li><li> <a href="/docs/user-guide/recurring-transactions/"> Recurring transactions </a>  </li><li> <a href="/docs/user-guide/search/"> Search </a>  </li><li> <a href="/docs/user-guide/inbox/"> Inbox </a>  </li><li> <a href="/docs/user-guide/classifications/"> Classifications </a>  </li><li> <a href="/docs/user-guide/budgets/"> Budgets </a>  </li><li> <a href="/docs/user-guide/plan/"> Plan </a>  </li><li> <a href="/docs/user-guide/debts/"> Debts </a>  </li><li> <a href="/docs/user-guide/reports/"> Reports </a>  </li><li> <a href="/docs/user-guide/shared-access/"> Shared access </a>  </li><li> <a href="/docs/user-guide/multi-currency/"> Multi-Currency </a>  </li><li> <a href="/docs/user-guide/currencies/"> Currencies </a>  </li><li> <a href="/docs/user-guide/user-profile/"> User profile </a>  </li><li> <a href="/docs/user-guide/ai-assistants/"> AI assistants (MCP) </a>  </li><li> <a href="/docs/user-guide/import-data/"> Import data </a> <ul> <li> <a href="/docs/user-guide/csv-import-export/"> CSV Import &amp; Export </a> </li><li> <a href="/docs/user-guide/apple-wallet/"> Apple Wallet </a> </li><li> <a href="/docs/user-guide/simplefin/"> SimpleFIN </a> </li><li> <a href="/docs/user-guide/import-rules/"> Import rules </a> </li> </ul> </li> </ul>  </li><li> <a href="/docs/apps/"> Apps </a>   </li><li> <a href="/docs/self-hosting/"> Self-Hosting </a> <ul> <li> <a href="/docs/self-hosting/installation/"> Installation </a>  </li><li> <a href="/docs/self-hosting/configuration/"> Configuration </a>  </li><li> <a href="/docs/self-hosting/single-sign-on/"> Single sign-on </a>  </li><li> <a href="/docs/self-hosting/notifications/" class="active"> Notifications </a>  </li><li> <a href="/docs/self-hosting/import-bridges/"> Import bridges </a>  </li><li> <a href="/docs/self-hosting/multi-currency/"> Multi-Currency Support </a>  </li><li> <a href="/docs/self-hosting/backups/"> Backups </a>  </li><li> <a href="/docs/self-hosting/cli-commands/"> CLI commands </a>  </li><li> <a href="/docs/self-hosting/debug/"> Debug </a>  </li> </ul>  </li><li> <a href="/docs/api/"> API </a>   </li><li> <a href="/docs/comparison/"> Econumo compared </a> <ul> <li> <a href="/docs/comparison/econumo-vs-actualbudget/"> vs Actual Budget </a>  </li><li> <a href="/docs/comparison/econumo-vs-ynab/"> vs YNAB </a>  </li><li> <a href="/docs/comparison/econumo-vs-firefly-iii/"> vs Firefly III </a>  </li><li> <a href="/docs/comparison/econumo-vs-maybe-finance/"> vs Maybe Finance </a>  </li><li> <a href="/docs/comparison/econumo-vs-ezbookkeeping/"> vs ezBookkeeping </a>  </li><li> <a href="/docs/comparison/econumo-vs-gnucash/"> vs GnuCash </a>  </li> </ul>  </li><li> <a href="/docs/faq/"> FAQ </a>   </li><li> <a href="/docs/contact-us/"> Contact Us </a>  <br> </li><li> <a href="/posts/"> Blog </a>   </li><li> <a href="/releases/"> Releases </a>  <br> </li><li> <a href="/docs/legal/privacy-policy/"> Privacy Policy </a>   </li><li> <a href="/docs/legal/terms-of-service/"> Terms of Service </a>   </li><li> <a href="/docs/legal/refund-policy/"> Refund Policy </a>  <br> </li> </ul> <ul> <li> <a href="https://github.com/econumo" target="_blank" rel="noopener"> GitHub </a> </li><li> <a href="https://x.com/econumo" target="_blank" rel="noopener"> X (Twitter) </a> </li> </ul> </nav> </div> </aside> <div class="book-page"> <header class="book-header"> <div class="flex align-center justify-between"> <strong>Notifications: web push and Telegram</strong> <label for="toc-control"></label> </div> </header>  <article class="book-article"> <h1 id="notifications-web-push-and-telegram">Notifications: web push and Telegram <a class="anchor" href="#notifications-web-push-and-telegram">#</a></h1>
+<p>Econumo can tell people about things that need their attention without them
+opening the app:</p>
+<ul>
+<li><strong>Low balance</strong>: an account can’t cover a payment due in the next three
+days: a recurring payment, or a transaction entered in advance.</li>
+<li><strong>Daily reminder</strong>: on a day with no new transactions, a nudge to log what
+was spent. Each user turns it on and picks the hour.</li>
+</ul>
+<p>Both appear in the app’s <a href="/docs/user-guide/inbox/">Inbox</a>, a channel that is
+on by default and that each user can turn off. On top of that you, the
+operator, can turn on two delivery channels:</p>
+<ul>
+<li><strong>Web push</strong>: notifications in the browser, and in Econumo installed as an
+app from the browser, on computers and on phones.</li>
+<li><strong>Telegram</strong>: messages from a bot you create.</li>
+</ul>
+<p>Both channels are optional and independent. Set up neither, one, or both. Each
+user then chooses in their own settings which channels they use.</p>
+<blockquote class="book-hint info"><p><strong>Note</strong>
+Notifications arrive in the release after v1.8.1. They are not in v1.8.1 or
+earlier.</p></blockquote>
+<h2 id="in-this-section">In this section <a class="anchor" href="#in-this-section">#</a></h2>
+<ul>
+<li><a href="/docs/self-hosting/notifications/#web-push">Web push</a></li>
+<li><a href="/docs/self-hosting/notifications/#telegram">Telegram</a></li>
+<li><a href="/docs/self-hosting/notifications/#how-often-accounts-are-checked">How often accounts are checked</a></li>
+<li><a href="/docs/self-hosting/notifications/#what-your-users-do">What your users do</a></li>
+<li><a href="/docs/self-hosting/notifications/#who-gets-a-low-balance-warning">Who gets a low balance warning</a></li>
+</ul>
+<hr/>
+<h2 id="web-push">Web push <a class="anchor" href="#web-push">#</a></h2>
+<h3 id="requirements">Requirements <a class="anchor" href="#requirements">#</a></h3>
+<ul>
+<li><code>ECONUMO_URL</code> set to an <code>https://</code> origin with no path, for example
+<code>https://money.example.com</code>. Browsers allow push only over HTTPS, and the
+server uses this origin to identify itself to the browsers’ push services.</li>
+<li>A VAPID key for your instance. You make it once, in the next step.</li>
+</ul>
+<h3 id="set-up">Set up <a class="anchor" href="#set-up">#</a></h3>
+<ol>
+<li>
+<p>Generate the key:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> exec</span><span style="color:#9ECBFF"> econumo</span><span style="color:#9ECBFF"> /app/econumo</span><span style="color:#9ECBFF"> notify:webpush-key</span></span></code></pre>
+<p>With the <a href="/docs/self-hosting/cli-commands/">single binary</a>, run
+<code>econumo notify:webpush-key</code> the way the CLI page shows. The command prints
+two lines, <code>Private key:</code> and <code>Public key:</code>. You need only the private key.</p>
+</li>
+<li>
+<p>Put the private key in your <code>.env</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#FFAB70">ECONUMO_URL</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">https://money.example.com</span></span>
+<span class="line"><span style="color:#FFAB70">ECONUMO_NOTIFY_WEBPUSH_KEY</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">&lt;the private key&gt;</span></span></code></pre>
+</li>
+<li>
+<p>Apply the change with <code>docker compose up -d</code>.</p>
+</li>
+</ol>
+<p>Treat the key as a secret. If the key is malformed, or <code>ECONUMO_URL</code> is not an
+https origin, the server stops at start-up with an error. The error never
+repeats the key.</p>
+<h3 id="keep-the-key">Keep the key <a class="anchor" href="#keep-the-key">#</a></h3>
+<p>Use one key per instance and keep it for good. Store it in your persistent
+<code>.env</code> or secret store, and don’t generate a new one on every deploy. A new
+key makes every device turn push on again the next time it opens Econumo.</p>
+<h3 id="how-push-behaves">How push behaves <a class="anchor" href="#how-push-behaves">#</a></h3>
+<ul>
+<li>Push is per device. Each user turns it on in the browser or installed app
+they want notified, and can see and remove their other devices.</li>
+<li>Each device gets at most one push per notification. Telegram is a separate
+channel: a user who turns on both gets a push and a Telegram message.</li>
+<li>A push shows the whole message, even when the user has
+<a href="/docs/user-guide/user-profile/#app-lock">App lock</a> on.</li>
+<li>Signing out removes that device. Devices that haven’t been used for more
+than 90 days are removed too.</li>
+<li>On an iPhone or iPad, push works only after the user adds Econumo to the
+Home Screen.</li>
+</ul>
+<hr/>
+<h2 id="telegram">Telegram <a class="anchor" href="#telegram">#</a></h2>
+<h3 id="create-the-bot">Create the bot <a class="anchor" href="#create-the-bot">#</a></h3>
+<ol>
+<li>
+<p>In Telegram, open <a href="https://t.me/BotFather">@BotFather</a> and send <code>/newbot</code>.</p>
+</li>
+<li>
+<p>Choose a display name and a username. BotFather replies with a token that
+looks like <code>123456789:AAE…</code>.</p>
+</li>
+<li>
+<p>Put the token in your <code>.env</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#FFAB70">ECONUMO_NOTIFY_TELEGRAM_TOKEN</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">123456789:AAE...</span></span></code></pre>
+</li>
+<li>
+<p>Apply the change with <code>docker compose up -d</code>.</p>
+</li>
+</ol>
+<p>Treat the token as a secret. A malformed token stops the server at start-up
+with an error that never repeats it. Each user then links their own chat in
+Settings (see <a href="/docs/self-hosting/notifications/#what-your-users-do">What your users do</a>).</p>
+<h3 id="rules-for-the-bot">Rules for the bot <a class="anchor" href="#rules-for-the-bot">#</a></h3>
+<ul>
+<li>
+<p><strong>No webhook.</strong> Econumo reads the bot’s messages by polling. If the bot has
+a webhook set, Telegram refuses the polling and users can’t link their
+chats. Remove it once from a terminal. This asks for the token without
+echoing it, so it stays out of the shell history and the process list:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#79B8FF">read</span><span style="color:#79B8FF"> -rs</span><span style="color:#9ECBFF"> TOKEN</span><span style="color:#E1E4E8"> &amp;&amp; </span><span style="color:#79B8FF">printf</span><span style="color:#9ECBFF"> &#39;url = &quot;https://api.telegram.org/bot%s/deleteWebhook&quot;\n&#39;</span><span style="color:#9ECBFF"> &quot;</span><span style="color:#E1E4E8">$TOKEN</span><span style="color:#9ECBFF">&quot;</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> curl</span><span style="color:#79B8FF"> -sK</span><span style="color:#9ECBFF"> -</span><span style="color:#E1E4E8">; </span><span style="color:#79B8FF">unset</span><span style="color:#9ECBFF"> TOKEN</span></span></code></pre>
+</li>
+<li>
+<p><strong>One bot per running instance.</strong> Telegram hands a bot’s incoming messages
+to only one reader. Two Econumo servers on the same bot (production and a
+test copy, say) fight over them, and a user’s <strong>Start</strong> can reach the wrong
+server. Give every instance its own bot.</p>
+</li>
+<li>
+<p><strong>Private chats only.</strong> A user links a one-to-one chat with the bot. Groups
+and channels are not supported.</p>
+</li>
+<li>
+<p><strong>Several processes share one poller.</strong> If you run several Econumo
+processes on one database, only one of them polls Telegram and sends at a
+time.</p>
+</li>
+</ul>
+<p>If you replace the bot (a new token), users see <strong>Reconnect needed</strong> in their
+settings and link their chat again.</p>
+<blockquote class="book-hint info"><p><strong>Note</strong>
+Development builds from before this release used
+<code>ECONUMO_NOTIFY_URL=telegram://&lt;token&gt;@telegram</code>. That variable is gone: if it
+is still set, the server stops at start-up. Move the token to
+<code>ECONUMO_NOTIFY_TELEGRAM_TOKEN</code>.</p></blockquote>
+<hr/>
+<h2 id="how-often-accounts-are-checked">How often accounts are checked <a class="anchor" href="#how-often-accounts-are-checked">#</a></h2>
+<p>The server looks for accounts that can’t cover an upcoming payment once an
+hour by default:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="dotenv"><code><span class="line"><span style="color:#6A737D"># A duration from 1m to 1h</span></span>
+<span class="line"><span style="color:#FFAB70">ECONUMO_NOTIFY_CHECK_INTERVAL</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">1h</span></span></code></pre>
+<p>A new shortage is announced only after two checks at least four minutes
+apart, so a balance that dips for a moment doesn’t wake anyone up. With the
+default interval, a warning appears one to two hours after the shortage
+starts counting (the payment is due within three days), as long as it falls
+within the user’s notification hours. Otherwise it waits for those hours. A
+shorter interval makes it quicker.</p>
+<hr/>
+<h2 id="what-your-users-do">What your users do <a class="anchor" href="#what-your-users-do">#</a></h2>
+<p>Each user opens <strong>Settings → Personal settings → Notifications</strong>. There they:</p>
+<ul>
+<li>turn <strong>Push notifications</strong> on for the device they are using, and see their
+other devices;</li>
+<li>choose <strong>Connect Telegram</strong>, then <strong>Open Telegram</strong> and press <strong>Start</strong> in the
+bot’s chat. The bot sends a six-digit code, which they enter in Econumo;</li>
+<li>choose <strong>What to notify about</strong>: low balance warnings and the daily reminder
+with its hour;</li>
+<li>pick the hours notifications may arrive between, in their own time zone;</li>
+<li>send a test message to a channel to check that it works.</li>
+</ul>
+<p>A channel you haven’t configured on the server doesn’t appear, or shows that
+it is not available on this server.</p>
+<p>Turning the <strong>Inbox</strong> channel off only hides notifications from the Inbox;
+push and Telegram still get them. Each warning is sent once. Posting the
+recurring payment doesn’t send it again, and topping the account up clears
+it.</p>
+<hr/>
+<h2 id="who-gets-a-low-balance-warning">Who gets a low balance warning <a class="anchor" href="#who-gets-a-low-balance-warning">#</a></h2>
+<p>Everyone who can add transactions to the account is told: its owner and each
+person it is <a href="/docs/user-guide/shared-access/">shared</a> with, unless their share
+is read-only. Each person gets their own warning, on their own settings and
+time zone. People who keep the account in a hidden folder are not told.</p> </article>  <footer class="book-footer"> <div class="flex flex-wrap justify-between"></div> </footer> <label for="menu-control" class="book-menu-overlay"></label> </div> </main> </div> </div>  <script defer src="/scripts/top-bar.js"></script>  <script defer src="/scripts/navigation.js"></script> <script defer src="/scripts/mobile.js"></script> <script defer src="/scripts/book.js"></script> <script defer src="/scripts/search.js"></script> </body> </html>

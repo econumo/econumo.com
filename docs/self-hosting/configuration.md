@@ -41,7 +41,7 @@ names the variable. If the container keeps restarting, check
 | `DATABASE_URL` | — (required) | Where the data lives. The scheme picks the engine: `sqlite://…` or `postgres://…`. |
 | `PORT` | — (required) | The HTTP port. Keep `80` in Docker; the bundled compose file maps it to `8181`. |
 | `ECONUMO_URL` | — | The public URL of your instance, e.g. `https://money.example.com`. It adds a link to emails, and you need it for [single sign-on](/docs/self-hosting/single-sign-on/) and for connecting AI apps by signing in. |
-| `ECONUMO_ALLOW_REGISTRATION` | `true` | Lets new users sign up. Turn it off once everyone has an account. |
+| `ECONUMO_ALLOW_REGISTRATION` | `false` | Lets new users sign up. The sample `.env` sets it to `true`; turn it off once everyone has an account. |
 | `ECONUMO_CURRENCY_BASE` | `USD` | The base currency for conversions. See [Multi-Currency Support](/docs/self-hosting/multi-currency/). |
 | `OPEN_EXCHANGE_RATES_TOKEN` | — | The App ID that fetches exchange rates. |
 | `ECONUMO_CURRENCY_UPDATE_INTERVAL` | off | Refreshes exchange rates automatically every N days (1–31). |
@@ -119,14 +119,18 @@ Percent-encode special characters in the user name and password (`@` becomes
 
 | Variable | Default | What it does |
 |---|---|---|
-| `ECONUMO_ALLOW_REGISTRATION` | `true` | Open sign-up. When it is off, create users with [`user:create`](/docs/self-hosting/cli-commands/#user-management). |
+| `ECONUMO_ALLOW_REGISTRATION` | `false` (`true` in the sample `.env`) | Open sign-up. When it is off, create users with [`user:create`](/docs/self-hosting/cli-commands/#user-management). |
 | `ECONUMO_EMAIL_VERIFICATION` | `false` | New users must confirm their email with a code at their first sign-in. Configure `MAILER_DSN` first, otherwise the codes only reach the server log. |
 | `ECONUMO_PASSWORD_LOGIN` | `true` | Set `false` to allow sign-in only through a provider. See [Single sign-on](/docs/self-hosting/single-sign-on/#provider-only-sign-in). |
 | `ECONUMO_TRIAL` | `0` | Trial length, in days, for users who sign up themselves. After the trial they become read-only. `0` means full access forever. |
 | `ECONUMO_ALLOW_CUSTOM_API` | `false` | Shows the "use my own server" option on the sign-in and sign-up pages. |
+| `ECONUMO_AUTO_CONNECT` | `false` | Connects every new user to every active user, for a household on one server. Only users with a verified email are connected; run `connection:connect-all` once for existing users. Connecting shares nothing by itself. |
 
 To give a user full access again, or to make one read-only, use
 [`user:set-access`](/docs/self-hosting/cli-commands/#user-management).
+
+**Note**
+`ECONUMO_AUTO_CONNECT` arrives in the release after v1.8.1.
 
 Single sign-on with Google, Apple or your own OpenID Connect provider
 (Authentik, Keycloak, Cloudflare Access, …) has its own page:
@@ -138,13 +142,20 @@ Single sign-on with Google, Apple or your own OpenID Connect provider
 | Variable | Default | What it does |
 |---|---|---|
 | `ECONUMO_IMPORT_SIMPLEFIN` | `true` | Bank sync through [SimpleFIN Bridge](/docs/user-guide/simplefin/), a third-party service not affiliated with Econumo. Set `false` to hide it. [CSV import](/docs/user-guide/csv-import-export/) and [Apple Wallet](/docs/user-guide/apple-wallet/) are always on. |
-| `ECONUMO_IMPORT_ALLOW_PRIVATE_HOSTS` | `false` | Lets SimpleFIN reach private or LAN addresses. Turn it on only for a bridge on your own network. |
+| `ECONUMO_IMPORT_ALLOW_PRIVATE_HOSTS` | `false` | Lets SimpleFIN connections reach private or LAN addresses. Leave it off unless you trust every user of the instance. [Import bridges](/docs/self-hosting/import-bridges/) don't need it. |
+| `ECONUMO_IMPORT_BRIDGES` | — | Your own [import bridges](/docs/self-hosting/import-bridges/) for banks SimpleFIN doesn't cover, as `Name=URL` entries. |
+| `ECONUMO_NOTIFY_WEBPUSH_KEY` | — | Turns on [web push notifications](/docs/self-hosting/notifications/#web-push). Needs an https `ECONUMO_URL`. |
+| `ECONUMO_NOTIFY_TELEGRAM_TOKEN` | — | Turns on [Telegram notifications](/docs/self-hosting/notifications/#telegram) through your own bot. |
+| `ECONUMO_NOTIFY_CHECK_INTERVAL` | `1h` | How often accounts are checked for [low balance](/docs/self-hosting/notifications/#how-often-accounts-are-checked), from `1m` to `1h`. |
 | `ECONUMO_FEEDBACK` | `true` | The in-app **Send feedback** form. Messages go from the browser to econumo.com. |
 | `ECONUMO_CHECK_UPDATES` | `true` | A daily check for new releases: one request to econumo.com. |
 
 **Note**
 In v1.7.3 and earlier, SimpleFIN is **off** by default. Set
 `ECONUMO_IMPORT_SIMPLEFIN=true` to turn it on.
+
+`ECONUMO_IMPORT_BRIDGES`, `ECONUMO_NOTIFY_WEBPUSH_KEY`,
+`ECONUMO_NOTIFY_TELEGRAM_TOKEN` and `ECONUMO_NOTIFY_CHECK_INTERVAL` arrive in the release after v1.8.1.
 
 ### AI apps (MCP)
 
@@ -187,6 +198,6 @@ for the list.
 
 **Note**
 `ECONUMO_CLIENT_IP_HEADER`, `ECONUMO_CLIENT_IP_TRUSTED_PROXIES` and
-`ECONUMO_RATE_LIMIT_IP` arrive in the release after v1.7.3. In v1.7.3 and
+`ECONUMO_RATE_LIMIT_IP` arrive in v1.8.0. In v1.7.3 and
 earlier, the per-endpoint cap is `ECONUMO_RATE_LIMIT_GLOBAL`, and it is shared
 by all clients.

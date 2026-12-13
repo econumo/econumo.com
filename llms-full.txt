@@ -3314,6 +3314,8 @@ This section covers installing, configuring and running your instance.
 - [Installation](/docs/self-hosting/installation/): Docker or a single binary, HTTPS, upgrading
 - [Configuration](/docs/self-hosting/configuration/): environment variables, database, email, sign-up, optional features
 - [Single sign-on](/docs/self-hosting/single-sign-on/): Google, Apple, or your own OpenID Connect provider
+- [Notifications](/docs/self-hosting/notifications/): web push and Telegram
+- [Import bridges](/docs/self-hosting/import-bridges/): connect banks SimpleFIN doesn't cover, and write your own bridge
 - [Multi-Currency Support](/docs/self-hosting/multi-currency/): currencies and exchange rates
 - [Backups](/docs/self-hosting/backups/): copying, restoring, continuous replication
 - [CLI commands](/docs/self-hosting/cli-commands/): managing users, currencies and data from the terminal
@@ -3365,8 +3367,8 @@ named volume (`/app/var/db`). The container reports its health to Docker
 through the built-in `healthcheck` command, which probes the `/health`
 endpoint.
 
-All settings live in `.env`. The defaults work out of the box: SQLite storage
-and open registration. See [Configuration](/docs/self-hosting/configuration/)
+All settings live in `.env`. The sample `.env` works out of the box: SQLite
+storage and open registration. See [Configuration](/docs/self-hosting/configuration/)
 for everything else.
 
 **Note**
@@ -3439,6 +3441,7 @@ A minimal `/etc/econumo/env`:
 ```dotenv
 DATABASE_URL=sqlite:///var/lib/econumo/db.sqlite
 PORT=8181
+ECONUMO_ALLOW_REGISTRATION=true
 ```
 
 Save this unit as `/etc/systemd/system/econumo.service`:
@@ -3483,9 +3486,10 @@ but variables already set in the environment always win.
 ---
 ## Create the first user
 
-Open the app and sign up — registration is on by default. Once everyone in
-your household has an account, set `ECONUMO_ALLOW_REGISTRATION=false` and
-apply it with `docker compose up -d`.
+Open the app and sign up: the sample settings above turn registration on
+(without `ECONUMO_ALLOW_REGISTRATION=true` it is off). Once everyone in your
+household has an account, set `ECONUMO_ALLOW_REGISTRATION=false` and apply it
+with `docker compose up -d`.
 
 You can also create users from the command line, with registration turned
 off:
@@ -3601,7 +3605,7 @@ names the variable. If the container keeps restarting, check
 | `DATABASE_URL` | — (required) | Where the data lives. The scheme picks the engine: `sqlite://…` or `postgres://…`. |
 | `PORT` | — (required) | The HTTP port. Keep `80` in Docker; the bundled compose file maps it to `8181`. |
 | `ECONUMO_URL` | — | The public URL of your instance, e.g. `https://money.example.com`. It adds a link to emails, and you need it for [single sign-on](/docs/self-hosting/single-sign-on/) and for connecting AI apps by signing in. |
-| `ECONUMO_ALLOW_REGISTRATION` | `true` | Lets new users sign up. Turn it off once everyone has an account. |
+| `ECONUMO_ALLOW_REGISTRATION` | `false` | Lets new users sign up. The sample `.env` sets it to `true`; turn it off once everyone has an account. |
 | `ECONUMO_CURRENCY_BASE` | `USD` | The base currency for conversions. See [Multi-Currency Support](/docs/self-hosting/multi-currency/). |
 | `OPEN_EXCHANGE_RATES_TOKEN` | — | The App ID that fetches exchange rates. |
 | `ECONUMO_CURRENCY_UPDATE_INTERVAL` | off | Refreshes exchange rates automatically every N days (1–31). |
@@ -3679,14 +3683,18 @@ Percent-encode special characters in the user name and password (`@` becomes
 
 | Variable | Default | What it does |
 |---|---|---|
-| `ECONUMO_ALLOW_REGISTRATION` | `true` | Open sign-up. When it is off, create users with [`user:create`](/docs/self-hosting/cli-commands/#user-management). |
+| `ECONUMO_ALLOW_REGISTRATION` | `false` (`true` in the sample `.env`) | Open sign-up. When it is off, create users with [`user:create`](/docs/self-hosting/cli-commands/#user-management). |
 | `ECONUMO_EMAIL_VERIFICATION` | `false` | New users must confirm their email with a code at their first sign-in. Configure `MAILER_DSN` first, otherwise the codes only reach the server log. |
 | `ECONUMO_PASSWORD_LOGIN` | `true` | Set `false` to allow sign-in only through a provider. See [Single sign-on](/docs/self-hosting/single-sign-on/#provider-only-sign-in). |
 | `ECONUMO_TRIAL` | `0` | Trial length, in days, for users who sign up themselves. After the trial they become read-only. `0` means full access forever. |
 | `ECONUMO_ALLOW_CUSTOM_API` | `false` | Shows the "use my own server" option on the sign-in and sign-up pages. |
+| `ECONUMO_AUTO_CONNECT` | `false` | Connects every new user to every active user, for a household on one server. Only users with a verified email are connected; run `connection:connect-all` once for existing users. Connecting shares nothing by itself. |
 
 To give a user full access again, or to make one read-only, use
 [`user:set-access`](/docs/self-hosting/cli-commands/#user-management).
+
+**Note**
+`ECONUMO_AUTO_CONNECT` arrives in the release after v1.8.1.
 
 Single sign-on with Google, Apple or your own OpenID Connect provider
 (Authentik, Keycloak, Cloudflare Access, …) has its own page:
@@ -3698,13 +3706,20 @@ Single sign-on with Google, Apple or your own OpenID Connect provider
 | Variable | Default | What it does |
 |---|---|---|
 | `ECONUMO_IMPORT_SIMPLEFIN` | `true` | Bank sync through [SimpleFIN Bridge](/docs/user-guide/simplefin/), a third-party service not affiliated with Econumo. Set `false` to hide it. [CSV import](/docs/user-guide/csv-import-export/) and [Apple Wallet](/docs/user-guide/apple-wallet/) are always on. |
-| `ECONUMO_IMPORT_ALLOW_PRIVATE_HOSTS` | `false` | Lets SimpleFIN reach private or LAN addresses. Turn it on only for a bridge on your own network. |
+| `ECONUMO_IMPORT_ALLOW_PRIVATE_HOSTS` | `false` | Lets SimpleFIN connections reach private or LAN addresses. Leave it off unless you trust every user of the instance. [Import bridges](/docs/self-hosting/import-bridges/) don't need it. |
+| `ECONUMO_IMPORT_BRIDGES` | — | Your own [import bridges](/docs/self-hosting/import-bridges/) for banks SimpleFIN doesn't cover, as `Name=URL` entries. |
+| `ECONUMO_NOTIFY_WEBPUSH_KEY` | — | Turns on [web push notifications](/docs/self-hosting/notifications/#web-push). Needs an https `ECONUMO_URL`. |
+| `ECONUMO_NOTIFY_TELEGRAM_TOKEN` | — | Turns on [Telegram notifications](/docs/self-hosting/notifications/#telegram) through your own bot. |
+| `ECONUMO_NOTIFY_CHECK_INTERVAL` | `1h` | How often accounts are checked for [low balance](/docs/self-hosting/notifications/#how-often-accounts-are-checked), from `1m` to `1h`. |
 | `ECONUMO_FEEDBACK` | `true` | The in-app **Send feedback** form. Messages go from the browser to econumo.com. |
 | `ECONUMO_CHECK_UPDATES` | `true` | A daily check for new releases: one request to econumo.com. |
 
 **Note**
 In v1.7.3 and earlier, SimpleFIN is **off** by default. Set
 `ECONUMO_IMPORT_SIMPLEFIN=true` to turn it on.
+
+`ECONUMO_IMPORT_BRIDGES`, `ECONUMO_NOTIFY_WEBPUSH_KEY`,
+`ECONUMO_NOTIFY_TELEGRAM_TOKEN` and `ECONUMO_NOTIFY_CHECK_INTERVAL` arrive in the release after v1.8.1.
 
 ### AI apps (MCP)
 
@@ -3747,7 +3762,7 @@ for the list.
 
 **Note**
 `ECONUMO_CLIENT_IP_HEADER`, `ECONUMO_CLIENT_IP_TRUSTED_PROXIES` and
-`ECONUMO_RATE_LIMIT_IP` arrive in the release after v1.7.3. In v1.7.3 and
+`ECONUMO_RATE_LIMIT_IP` arrive in v1.8.0. In v1.7.3 and
 earlier, the per-endpoint cap is `ECONUMO_RATE_LIMIT_GLOBAL`, and it is shared
 by all clients.
 
@@ -3946,6 +3961,547 @@ created with `user:create` always have a password, so this applies to them too.
 The full reference, with more edge cases, is
 [`docs/oidc-setup.md`](https://github.com/econumo/econumo/blob/main/docs/oidc-setup.md)
 in the repository.
+
+---
+
+# Notifications: web push and Telegram
+
+URL: https://econumo.com/docs/self-hosting/notifications/
+
+# Notifications: web push and Telegram
+
+Econumo can tell people about things that need their attention without them
+opening the app:
+
+- **Low balance**: an account can't cover a payment due in the next three
+  days: a recurring payment, or a transaction entered in advance.
+- **Daily reminder**: on a day with no new transactions, a nudge to log what
+  was spent. Each user turns it on and picks the hour.
+
+Both appear in the app's [Inbox](/docs/user-guide/inbox/), a channel that is
+on by default and that each user can turn off. On top of that you, the
+operator, can turn on two delivery channels:
+
+- **Web push**: notifications in the browser, and in Econumo installed as an
+  app from the browser, on computers and on phones.
+- **Telegram**: messages from a bot you create.
+
+Both channels are optional and independent. Set up neither, one, or both. Each
+user then chooses in their own settings which channels they use.
+
+**Note**
+Notifications arrive in the release after v1.8.1. They are not in v1.8.1 or
+earlier.
+
+## In this section
+
+- [Web push](/docs/self-hosting/notifications/#web-push)
+- [Telegram](/docs/self-hosting/notifications/#telegram)
+- [How often accounts are checked](/docs/self-hosting/notifications/#how-often-accounts-are-checked)
+- [What your users do](/docs/self-hosting/notifications/#what-your-users-do)
+- [Who gets a low balance warning](/docs/self-hosting/notifications/#who-gets-a-low-balance-warning)
+
+---
+## Web push
+
+### Requirements
+
+- `ECONUMO_URL` set to an `https://` origin with no path, for example
+  `https://money.example.com`. Browsers allow push only over HTTPS, and the
+  server uses this origin to identify itself to the browsers' push services.
+- A VAPID key for your instance. You make it once, in the next step.
+
+### Set up
+
+1. Generate the key:
+
+   ```sh
+   docker compose exec econumo /app/econumo notify:webpush-key
+   ```
+
+   With the [single binary](/docs/self-hosting/cli-commands/), run
+   `econumo notify:webpush-key` the way the CLI page shows. The command prints
+   two lines, `Private key:` and `Public key:`. You need only the private key.
+
+2. Put the private key in your `.env`:
+
+   ```dotenv
+   ECONUMO_URL=https://money.example.com
+   ECONUMO_NOTIFY_WEBPUSH_KEY=<the private key>
+   ```
+
+3. Apply the change with `docker compose up -d`.
+
+Treat the key as a secret. If the key is malformed, or `ECONUMO_URL` is not an
+https origin, the server stops at start-up with an error. The error never
+repeats the key.
+
+### Keep the key
+
+Use one key per instance and keep it for good. Store it in your persistent
+`.env` or secret store, and don't generate a new one on every deploy. A new
+key makes every device turn push on again the next time it opens Econumo.
+
+### How push behaves
+
+- Push is per device. Each user turns it on in the browser or installed app
+  they want notified, and can see and remove their other devices.
+- Each device gets at most one push per notification. Telegram is a separate
+  channel: a user who turns on both gets a push and a Telegram message.
+- A push shows the whole message, even when the user has
+  [App lock](/docs/user-guide/user-profile/#app-lock) on.
+- Signing out removes that device. Devices that haven't been used for more
+  than 90 days are removed too.
+- On an iPhone or iPad, push works only after the user adds Econumo to the
+  Home Screen.
+
+---
+## Telegram
+
+### Create the bot
+
+1. In Telegram, open [@BotFather](https://t.me/BotFather) and send `/newbot`.
+2. Choose a display name and a username. BotFather replies with a token that
+   looks like `123456789:AAE…`.
+3. Put the token in your `.env`:
+
+   ```dotenv
+   ECONUMO_NOTIFY_TELEGRAM_TOKEN=123456789:AAE...
+   ```
+
+4. Apply the change with `docker compose up -d`.
+
+Treat the token as a secret. A malformed token stops the server at start-up
+with an error that never repeats it. Each user then links their own chat in
+Settings (see [What your users do](/docs/self-hosting/notifications/#what-your-users-do)).
+
+### Rules for the bot
+
+- **No webhook.** Econumo reads the bot's messages by polling. If the bot has
+  a webhook set, Telegram refuses the polling and users can't link their
+  chats. Remove it once from a terminal. This asks for the token without
+  echoing it, so it stays out of the shell history and the process list:
+
+  ```sh
+  read -rs TOKEN && printf 'url = "https://api.telegram.org/bot%s/deleteWebhook"\n' "$TOKEN" | curl -sK -; unset TOKEN
+  ```
+
+- **One bot per running instance.** Telegram hands a bot's incoming messages
+  to only one reader. Two Econumo servers on the same bot (production and a
+  test copy, say) fight over them, and a user's **Start** can reach the wrong
+  server. Give every instance its own bot.
+- **Private chats only.** A user links a one-to-one chat with the bot. Groups
+  and channels are not supported.
+- **Several processes share one poller.** If you run several Econumo
+  processes on one database, only one of them polls Telegram and sends at a
+  time.
+
+If you replace the bot (a new token), users see **Reconnect needed** in their
+settings and link their chat again.
+
+**Note**
+Development builds from before this release used
+`ECONUMO_NOTIFY_URL=telegram://<token>@telegram`. That variable is gone: if it
+is still set, the server stops at start-up. Move the token to
+`ECONUMO_NOTIFY_TELEGRAM_TOKEN`.
+
+---
+## How often accounts are checked
+
+The server looks for accounts that can't cover an upcoming payment once an
+hour by default:
+
+```dotenv
+# A duration from 1m to 1h
+ECONUMO_NOTIFY_CHECK_INTERVAL=1h
+```
+
+A new shortage is announced only after two checks at least four minutes
+apart, so a balance that dips for a moment doesn't wake anyone up. With the
+default interval, a warning appears one to two hours after the shortage
+starts counting (the payment is due within three days), as long as it falls
+within the user's notification hours. Otherwise it waits for those hours. A
+shorter interval makes it quicker.
+
+---
+## What your users do
+
+Each user opens **Settings → Personal settings → Notifications**. There they:
+
+- turn **Push notifications** on for the device they are using, and see their
+  other devices;
+- choose **Connect Telegram**, then **Open Telegram** and press **Start** in the
+  bot's chat. The bot sends a six-digit code, which they enter in Econumo;
+- choose **What to notify about**: low balance warnings and the daily reminder
+  with its hour;
+- pick the hours notifications may arrive between, in their own time zone;
+- send a test message to a channel to check that it works.
+
+A channel you haven't configured on the server doesn't appear, or shows that
+it is not available on this server.
+
+Turning the **Inbox** channel off only hides notifications from the Inbox;
+push and Telegram still get them. Each warning is sent once. Posting the
+recurring payment doesn't send it again, and topping the account up clears
+it.
+
+---
+## Who gets a low balance warning
+
+Everyone who can add transactions to the account is told: its owner and each
+person it is [shared](/docs/user-guide/shared-access/) with, unless their share
+is read-only. Each person gets their own warning, on their own settings and
+time zone. People who keep the account in a hidden folder are not told.
+
+---
+
+# Import bridges: connect any bank
+
+URL: https://econumo.com/docs/self-hosting/import-bridges/
+
+# Import bridges: connect any bank
+
+Econumo imports bank transactions through [SimpleFIN](/docs/user-guide/simplefin/).
+For a bank SimpleFIN doesn't cover, you can run a **bridge**: a small HTTP
+service that reads your bank and speaks the same protocol. Econumo treats each
+bridge as one more import source. Users connect it in Settings, map its
+accounts, sync, and see its import history, exactly as with SimpleFIN. (An
+import bridge is something you run yourself. It is not SimpleFIN Bridge, the
+paid service.)
+
+Econumo ships no bank connectors itself. A bridge lives in its own repository,
+written by you or by someone in the community. The
+[example bridge](https://github.com/econumo/bridge-example) serves made-up data
+and is the template to copy.
+
+**Note**
+Import bridges arrive in the release after v1.8.1. They are not in v1.8.1 or
+earlier. Until that release is out, build an Econumo image from the
+[source](https://github.com/econumo/econumo) to try them.
+
+## In this section
+
+- [Add a bridge to your instance](/docs/self-hosting/import-bridges/#add-a-bridge-to-your-instance)
+- [Security](/docs/self-hosting/import-bridges/#security)
+- [Renaming and removing bridges](/docs/self-hosting/import-bridges/#renaming-and-removing-bridges)
+- [Write your own bridge](/docs/self-hosting/import-bridges/#write-your-own-bridge)
+- [The protocol in short](/docs/self-hosting/import-bridges/#the-protocol-in-short)
+- [Check your bridge](/docs/self-hosting/import-bridges/#check-your-bridge)
+- [Share it with the community](/docs/self-hosting/import-bridges/#share-it-with-the-community)
+
+---
+## Add a bridge to your instance
+
+### The setting
+
+List your bridges in `ECONUMO_IMPORT_BRIDGES` as comma-separated `Name=URL`
+entries:
+
+```dotenv
+ECONUMO_IMPORT_BRIDGES=Monobank=http://mono-bridge:8192,City Bank=https://city-bridge.example.net
+```
+
+- **Up to 10 entries.**
+- **Name**: 1–32 characters: letters, digits, spaces and dashes, starting with
+  a letter or a digit. Users see it as you wrote it: as the row in Settings,
+  the page title, and the source of imported transactions.
+- **URL**: an origin only. `http` or `https`, a host name or IP address, and
+  an optional port, with no path, user, password or query. Host names can't
+  contain underscores, so a Compose service called `city_bridge` won't work;
+  name it `city-bridge`.
+- **No duplicates.** Two entries can't have names with the same id (see
+  [Renaming and removing bridges](/docs/self-hosting/import-bridges/#renaming-and-removing-bridges)),
+  such as `City Bank` and `City-Bank`, or point at the same origin.
+
+Plain `http://` and private or LAN addresses are allowed, because you chose
+them. You don't need `ECONUMO_IMPORT_ALLOW_PRIVATE_HOSTS` for bridges.
+Bridges work whether SimpleFIN is on or off.
+
+A mistake in the setting stops the server at start-up with a message such as
+`ECONUMO_IMPORT_BRIDGES: entry 2: has an invalid address`. The message gives
+the entry's position and never repeats its URL.
+
+### Run a bridge next to Econumo with Docker Compose
+
+Add the bridge as a service in the same Compose project as Econumo, so Econumo
+reaches it by its service name. For the example bridge:
+
+```sh
+git clone https://github.com/econumo/bridge-example
+printf 'BRIDGE_TOKEN=%s\n' "$(openssl rand -hex 32)" > bridge.env
+chmod 600 bridge.env
+```
+
+`bridge.env` holds the token, which gives access to the bank feed: keep it out
+of version control (add it to `.gitignore` if the folder is a Git checkout).
+
+In `docker-compose.yml`, next to the `econumo` service:
+
+```yaml
+services:
+  econumo:
+    # ... unchanged ...
+
+  example-bridge:
+    build: ./bridge-example
+    env_file:
+      - bridge.env
+    restart: unless-stopped
+```
+
+In Econumo's `.env`:
+
+```dotenv
+ECONUMO_IMPORT_BRIDGES=Example=http://example-bridge:8192
+```
+
+Then run `docker compose up -d`. Compose builds the bridge's image the first
+time. The bridge publishes no port, so only containers in the project can
+reach it, and its token stays in `bridge.env`, not in Econumo's `.env`.
+
+Without Docker, run the bridge on the same machine and use
+`ECONUMO_IMPORT_BRIDGES=Example=http://localhost:8192`.
+
+### Connect it in the app
+
+The person whose bank the bridge reads opens **Settings**. The bridge has its
+own row, named as in the setting, next to SimpleFIN. They open it, paste the
+bridge's token (the value of `BRIDGE_TOKEN`), and continue as for
+[SimpleFIN](/docs/user-guide/simplefin/): a passphrase, account mapping,
+**Sync now** and the import history.
+
+As with SimpleFIN, the page needs Econumo opened over HTTPS or on `localhost`:
+the browser encrypts the bridge's access address with the user's passphrase
+before it is stored.
+
+**Disconnect** deletes that user's connection: its account mappings and import
+history. Transactions already imported stay. Nothing is revoked at the bridge
+or the bank. To cut access off, change the bridge's token.
+
+### Pending transactions
+
+A bridge can also send the bank's holds: purchases the bank shows but hasn't
+booked yet. Econumo shows them read-only on the mapped account, never counts
+them in balances, and imports the purchase once the bank books it. Each
+connection's page has a **Show pending transactions** switch, on by default.
+Whether you get holds depends on the bridge.
+
+---
+## Security
+
+- **Plain `http://` sends the token in clear text** between Econumo and the
+  bridge, and so does every request's access password. That's fine on a
+  Compose network or on one machine. Across a LAN or the internet, use
+  `https://`.
+- **Keep the token out of logs.** The claim request carries the token in its
+  path (`/claim/<token>`). If a proxy in front of the bridge logs request
+  paths, leave `/claim/` out of its logs.
+- **Give the bridge its own origin.** Don't put anything else on that scheme,
+  host and port: Econumo sends requests to paths on it.
+- **One bridge serves one person's bank.** Whoever holds a bridge's token can
+  read that feed. Every user of your instance sees every bridge's row in
+  Settings, but only someone with its token can connect. A second person's bank
+  is a second bridge instance, with its own token and its own entry.
+- Econumo sends what a user enters for a bridge only to that bridge's address.
+  It never follows a redirect from a bridge and uses no proxy from the
+  environment.
+
+---
+## Renaming and removing bridges
+
+Econumo derives an id from each name: lowercase, with spaces turned into
+dashes (`City Bank` becomes `city-bank`). Every user's connection, account
+mappings and import history are stored under that id, so:
+
+- **Keep names stable.** If a new name changes the id (`Monobank` to
+  `Mono Bank`), the old connections are hidden and users must connect again.
+  Putting the old name back brings them back.
+- **Changes that keep the id** (`city bank` to `City-Bank`) change nothing
+  stored. Users see the new name within about 10 minutes.
+- **A different bank needs a different id.** If you point an entry at another
+  bank, give it a name with a new id, or reconnecting users keep the old
+  bank's mappings and history.
+- **Removing an entry** hides its row and connections. The data stays until
+  you delete it, and comes back if the entry returns.
+
+Three [CLI commands](/docs/self-hosting/cli-commands/#import-bridges) manage
+stored connections for every user at once. `bridge:list` only reads, so it
+works on a running server:
+
+```sh
+docker compose exec econumo /app/econumo bridge:list
+```
+
+To rename a bridge without anyone reconnecting, stop Econumo, run
+`bridge:rename`, then change the name in `.env`:
+
+```sh
+docker compose stop econumo
+docker compose run --rm --entrypoint /app/econumo econumo bridge:rename Monobank "Mono Bank"
+# now change Monobank to "Mono Bank" in ECONUMO_IMPORT_BRIDGES in .env
+docker compose up -d
+```
+
+To delete every user's connection to a bridge you no longer run, stop Econumo,
+remove the entry from `.env`, then run `bridge:delete`. Without `--force` it
+only prints what it would delete:
+
+```sh
+docker compose stop econumo
+# now remove "Old Bank" from ECONUMO_IMPORT_BRIDGES in .env
+docker compose run --rm --entrypoint /app/econumo econumo bridge:delete "Old Bank" --force
+docker compose up -d
+```
+
+Use `docker compose run`, not `exec`: `run` starts a fresh container that reads
+the edited `.env`. Only rename a bridge onto the same bridge. The stored
+credentials belong to the address they were claimed from.
+
+---
+## Write your own bridge
+
+A bridge is an HTTP server that answers two requests. It needs no database,
+and it can be written in any language. To start:
+
+1. Copy the [example bridge](https://github.com/econumo/bridge-example). It is
+   one small Go package with no dependencies beyond the standard library.
+2. Keep `main.go`: it handles the token, the protocol and the JSON, and knows
+   nothing about banks.
+3. Replace `connector.go`. It has three functions:
+   - `ListAccounts` returns the accounts the bank shows.
+   - `ListTransactions` returns one account's booked transactions between two
+     moments.
+   - `ListPending` returns the account's holds, or nothing if the bank doesn't
+     show them.
+4. Read the bank's own settings, such as an API key, from environment
+   variables.
+5. Run the tests while you work: `go vet ./... && go test ./...`.
+
+To try the example as it is, make a token and run it:
+
+```sh
+openssl rand -hex 32
+BRIDGE_TOKEN=<your token> go run .
+```
+
+It listens on port 8192 (set `PORT` to change it) and serves an "Example Bank"
+with a Checking and a Savings account.
+
+Writing in another language? The repository's
+[PROTOCOL.md](https://github.com/econumo/bridge-example/blob/main/PROTOCOL.md)
+is the whole contract. Using a coding agent? Point it at the repository's
+`AGENTS.md`.
+
+---
+## The protocol in short
+
+[PROTOCOL.md](https://github.com/econumo/bridge-example/blob/main/PROTOCOL.md)
+is the source of truth. This is the shape of it.
+
+**Settings.** `BRIDGE_TOKEN` is the secret the operator sets and the user
+pastes into Econumo. It must be at least 32 characters from
+`A-Z a-z 0-9 . _ ~ -`; refuse to start otherwise.
+
+**1. Claim: `POST /claim/<token>`**, with an empty body.
+
+- If the token matches, answer `200` with the **access URL** as plain text, for
+  example `http://bridge:<password>@bridge.example.com:8192`. It must be on the
+  same origin as the address in `ECONUMO_IMPORT_BRIDGES` (build it from the
+  request's `Host` header and `X-Forwarded-Proto`), and carry a user and a
+  password that is not the token. Derive the password from the token, for
+  example with an HMAC, so nothing is stored and the claim can be repeated.
+- A wrong token gets `403`. Compare tokens in constant time.
+
+**2. Accounts: `GET <access URL>/accounts`**, with Basic authentication from
+the access URL.
+
+- `balances-only=1`: the account list, without transactions.
+- Otherwise `start-date` and `end-date`, in Unix seconds, with the end
+  excluded. Return every booked transaction with
+  `start-date <= posted < end-date`. Filter by the timestamp, not by the day:
+  Econumo asks from the user's local midnight, which is rarely midnight in UTC.
+  Econumo asks for at most 400 days at a time.
+- `pending=1` comes with every transaction request. A bridge that can see the
+  bank's holds adds them with `"pending": true`; one that can't ignores it.
+- A wrong password gets `401` or `403`, and Econumo asks the user to reconnect.
+  Any other error (say `502` when the bank is down) means "try again later".
+  Econumo never follows a redirect.
+
+The answer is JSON:
+
+```json
+{
+  "errors": [],
+  "accounts": [
+    {
+      "org": { "name": "Example Bank" },
+      "id": "checking",
+      "name": "Checking",
+      "currency": "USD",
+      "balance": "1520.37",
+      "transactions": [
+        {
+          "id": "checking-20260301",
+          "posted": 1772366400,
+          "amount": "-4.50",
+          "description": "Card payment",
+          "payee": "Corner Coffee",
+          "pending": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+`amount` and `balance` are decimal strings; a negative amount is money out.
+Strings in `errors` are shown to the user with the sync in Import history.
+
+**Rules.**
+
+- Account ids and transaction ids never change, and they are unique: account
+  ids across the bridge (ignoring case and spaces), transaction ids within an
+  account. Econumo imports a row once and recognizes it by its id afterwards,
+  so two payments that share an id import as one. If the bank gives no id,
+  build one from fields that never change and tell payments apart.
+- A booked transaction keeps its id, time and amount. Return a row as booked
+  only once it won't change.
+- Holds are the full list the bank shows **now**, whatever the date range.
+  After a sync with no `errors` whose range reaches today, a hold you stopped
+  returning disappears from Econumo. After other syncs it stays, and a hold
+  not seen for 14 days is dropped. Never send the same id as both pending and
+  booked.
+- Every response is under 16 MiB.
+- No response or error text contains a secret, except the access URL in the
+  claim answer.
+- Behind an HTTPS proxy, the proxy must pass the original `Host` header and
+  send `X-Forwarded-Proto: https`. Otherwise the bridge hands out an access URL
+  on another origin, and Econumo refuses it.
+
+---
+## Check your bridge
+
+The example repository includes a checker that sends these requests to a
+running bridge, in any language, and prints PASS or FAIL for each rule. It
+needs only Go:
+
+```sh
+BRIDGE_TOKEN=<your token> go run github.com/econumo/bridge-example/check@latest http://localhost:8192
+```
+
+It reads real data through the bridge, so run it against your own bank feed.
+It never prints the token, and it exits with status 1 when a rule fails. It
+can't tell whether an id stays the same over weeks or whether the bank's
+amounts are right. Those are yours to check.
+
+---
+## Share it with the community
+
+Wrote a bridge for a real bank? Make sure the checker passes, then open a pull
+request that adds a line to the **Community bridges** list in the
+[example bridge's README](https://github.com/econumo/bridge-example#community-bridges):
+the bank or service, the country, and a link to your repository. Other
+self-hosters find bridges there.
 
 ---
 
@@ -4309,6 +4865,9 @@ directly as shown above. `docker compose exec econumo bash` does not work.
 - [User management](/docs/self-hosting/cli-commands/#user-management)
 - [Currencies](/docs/self-hosting/cli-commands/#currencies)
 - [Data](/docs/self-hosting/cli-commands/#data)
+- [Household connections](/docs/self-hosting/cli-commands/#household-connections)
+- [Notifications](/docs/self-hosting/cli-commands/#notifications)
+- [Import bridges](/docs/self-hosting/cli-commands/#import-bridges)
 - [Access tokens and apps](/docs/self-hosting/cli-commands/#access-tokens-and-apps)
 
 ---
@@ -4394,6 +4953,49 @@ The `migration:*` commands are one-off data repairs. The server runs them
 by itself during upgrades, so you don't need to run them.
 
 ---
+## Household connections
+
+```sh
+# Connect every active user with a verified email to every other one
+docker compose exec econumo /app/econumo connection:connect-all
+```
+
+Run it once after turning on `ECONUMO_AUTO_CONNECT`, so users who already
+exist are connected too.
+Arrives in the release after v1.8.1.
+
+---
+## Notifications
+
+```sh
+# Print a new VAPID key pair; the private key goes in ECONUMO_NOTIFY_WEBPUSH_KEY
+docker compose exec econumo /app/econumo notify:webpush-key
+```
+
+Run it once per instance and keep the key. See
+[Notifications](/docs/self-hosting/notifications/#web-push). Arrives in the
+release after v1.8.1.
+
+---
+## Import bridges
+
+```sh
+# List bridges from the setting and from stored connections (safe while running)
+docker compose exec econumo /app/econumo bridge:list
+
+# With Econumo stopped: move every connection to a new name, then rename in .env
+docker compose run --rm --entrypoint /app/econumo econumo bridge:rename <old name> <new name>
+
+# With Econumo stopped and the entry removed from .env: delete every connection
+docker compose run --rm --entrypoint /app/econumo econumo bridge:delete <name> [--force]
+```
+
+`bridge:delete` only prints what it would delete until you add `--force`.
+Imported transactions always stay. See
+[Import bridges](/docs/self-hosting/import-bridges/#renaming-and-removing-bridges)
+for the order of the steps. Arrives in the release after v1.8.1.
+
+---
 ## Access tokens and apps
 
 ```sh
@@ -4401,8 +5003,8 @@ by itself during upgrades, so you don't need to run them.
 docker compose exec econumo /app/econumo token:purge [days]
 ```
 
-The next release adds `app:*` commands for the OAuth apps that AI clients
-use to connect to the [MCP server](/docs/user-guide/ai-assistants/).
+The `app:*` commands manage the OAuth apps that AI clients use to connect to
+the [MCP server](/docs/user-guide/ai-assistants/).
 Clients such as Claude and Codex register themselves, so you only need these
 commands to inspect, disconnect or remove apps:
 
